@@ -40,13 +40,17 @@ class ConversationState(TypedDict):
 
     # Interview + analysis workflow state (specialized agents)
     conversation_history: Optional[List[Dict[str, Any]]]
-    user_profile: Optional[Dict[str, Any]]  # { "respuestas_test": [], "intereses": [], "valores": [] }
+    user_profile: Optional[Dict[str, Any]]
     current_question_index: Optional[int]
     evaluation_complete: Optional[bool]
     agent_recommendations: Optional[Any]
     ready_for_analysis: Optional[bool]
     interview_summary: Optional[Dict[str, Any]]
     interview_summary_path: Optional[str]
+    puntuaciones_acumuladas: Optional[List[Dict[str, Any]]]
+    vector_usuario: Optional[Dict[str, float]]
+    top_carreras_recomendadas: Optional[List[Dict[str, Any]]]
+    analysis_result_path: Optional[str]
 
 
 # Default schema values (documentation/helper)
@@ -63,6 +67,10 @@ DEFAULT_STATE_SCHEMA: Dict[str, Any] = {
     "ready_for_analysis": False,
     "interview_summary": None,
     "interview_summary_path": None,
+    "puntuaciones_acumuladas": [],
+    "vector_usuario": None,
+    "top_carreras_recomendadas": None,
+    "analysis_result_path": None,
 }
 
 
@@ -82,7 +90,6 @@ def apply_state_defaults(state: ConversationState) -> ConversationState:
         "intereses": list(user_profile.get("intereses") or []),
         "valores": list(user_profile.get("valores") or []),
     }
-    # Preserve any other custom attributes users might have stored
     for key, value in user_profile.items():
         if key not in merged_user_profile:
             merged_user_profile[key] = value
@@ -94,5 +101,17 @@ def apply_state_defaults(state: ConversationState) -> ConversationState:
     merged.setdefault("ready_for_analysis", False)
     merged.setdefault("interview_summary", None)
     merged.setdefault("interview_summary_path", None)
+
+    puntuaciones = merged.get("puntuaciones_acumuladas")
+    if puntuaciones is None:
+        merged["puntuaciones_acumuladas"] = []
+    elif isinstance(puntuaciones, list):
+        merged["puntuaciones_acumuladas"] = list(puntuaciones)
+    else:
+        merged["puntuaciones_acumuladas"] = [puntuaciones]
+
+    merged.setdefault("vector_usuario", None)
+    merged.setdefault("top_carreras_recomendadas", None)
+    merged.setdefault("analysis_result_path", None)
 
     return cast(ConversationState, merged)

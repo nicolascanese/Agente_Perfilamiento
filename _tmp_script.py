@@ -1,0 +1,4 @@
+from pathlib import Path
+path = Path(r'src/agente_perfilamiento/domain/models/conversation_state.py')
+text = path.read_text(encoding='utf-8')
+text = text.replace('    agent_recommendations: Optional[Any]\n    ready_for_analysis: Optional[bool]\n    interview_summary: Optional[Dict[str, Any]]\n    interview_summary_path: Optional[str]\n\n\n# Default schema values (documentation/helper)\nDEFAULT_STATE_SCHEMA: Dict[str, Any] = {\n    "conversation_history": [],\n    "user_profile": {\n        "respuestas_test": [],\n        "intereses": [],\n        "valores": [],\n    },\n    "current_question_index": 0,\n    "evaluation_complete": False,\n    "agent_recommendations": None,\n    "ready_for_analysis": False,\n    "interview_summary": None,\n    "interview_summary_path": None,\n}\n\n\n', '    agent_recommendations: Optional[Any)\n']

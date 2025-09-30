@@ -1,0 +1,371 @@
+{
+  "id_user": "Nicolas_3",
+  "session_id": "9c7dc331-4e3e-428e-9973-4ad39e1f9f1b",
+  "created_at": "2025-09-30T12:41:31.416225",
+  "total_questions": 20,
+  "answered_questions": 20,
+  "conversation_history": [
+    {
+      "question_id": "Q01",
+      "question": "Cuando te encontrás con un acertijo o un problema lógico complejo, ¿disfrutás pasás horas tratando de resolverlo?",
+      "user_answer": "si, paso hora",
+      "scores": {
+        "pensamiento_analitico": 5.0,
+        "resolucion_problemas": 5.0
+      }
+    },
+    {
+      "question_id": "Q02",
+      "question": "¿Sos de los que desarma un aparato viejo solo para cachar cómo funciona por dentro, o preferís que ya funcione?",
+      "user_answer": "me gusta mas entender su funcionamiento creo",
+      "scores": {
+        "pensamiento_sistemico": 7.0,
+        "resolucion_problemas": 5.0
+      }
+    },
+    {
+      "question_id": "Q03",
+      "question": "Si te toca explicar algo que te apasiona a un amigo, ¿qué tan fácil o difícil es que te entiendan?",
+      "user_answer": "a veces s eme complica",
+      "scores": {
+        "habilidad_comunicacion": 3.0
+      }
+    },
+    {
+      "question_id": "Q04",
+      "question": "¿Te fascina entender la arquitectura invisible de, por ejemplo, Internet o cómo funcionan los servidores en la nube, o te parece muy aburrido?",
+      "user_answer": "si, me interesa lo de los servidores",
+      "scores": {
+        "pensamiento_sistemico": 5.0,
+        "gestion_cloud_infra": 6.0,
+        "conocimiento_redes": 4.0
+      }
+    },
+    {
+      "question_id": "Q05",
+      "question": "Cuando no te sale algo a la primera ¿Dejás de intentar o te ponés metódico para encontrar ese pequeño error que otros pasan por alto? Contame un ejemplo.",
+      "user_answer": "a veces me cuesta detectar los errores pero persisto",
+      "scores": {
+        "atencion_al_detalle": 4.0,
+        "compostura_bajo_presion": 5.0,
+        "metodico_estructurado": 6.0,
+        "resolucion_problemas": 5.0
+      }
+    },
+    {
+      "question_id": "Q06",
+      "question": "¡Dale! Contame, ¿cuál es la última app o web que te sorprendió? ¿Qué tiene de especial su diseño o cómo soluciona un problema?",
+      "user_answer": "Me llamo la antencion una intelegencia artificial",
+      "scores": {
+        "creatividad_visual": 3.0,
+        "empatia_servicio": 2.0,
+        "pensamiento_analitico": 4.0
+      }
+    },
+    {
+      "question_id": "Q07",
+      "question": "Si te dieran un recurso para resolver un problema cotidiano en Paraguay (tráfico, salud, educación) con tecnología, ¿qué solución le propondrías a la gente?",
+      "user_answer": "me gustaría probar eso segundo que dices",
+      "scores": {
+        "altruismo": 2.0,
+        "resolucion_problemas": 3.0,
+        "creatividad_tecnica": 2.0,
+        "vision_de_negocio": 1.0
+      }
+    },
+    {
+      "question_id": "Q08",
+      "question": "En lo digital, ¿te atrae más cómo se ve algo o entender cómo funciona por dentro?",
+      "user_answer": "me gusta mas lo primero",
+      "scores": {
+        "creatividad_visual": 8.0,
+        "creatividad_tecnica": 2.0,
+        "pensamiento_sistemico": 1.0
+      }
+    },
+    {
+      "question_id": "Q09",
+      "question": "Si jugás, ¿sos de los que solo juegan, o de los que piensan: 'Yo podría diseñar un nivel mejor' o 'Esta mecánica de juego es genial'?",
+      "user_answer": "me gusta mas lo segundo",
+      "scores": {
+        "creatividad_visual": 7.0,
+        "resolucion_problemas": 6.0,
+        "pensamiento_sistemico": 8.0
+      }
+    },
+    {
+      "question_id": "Q10",
+      "question": "Cuando ves contenido en línea, ¿qué te genera más curiosidad: videos sobre ciberataques, tutoriales de programación, o noticias sobre IA y el futuro?",
+      "user_answer": "ia",
+      "scores": {
+        "mentalidad_ciberseguridad": 1.0,
+        "habilidad_programacion": 1.0,
+        "aprendizaje_continuo": 5.0
+      }
+    },
+    {
+      "question_id": "Q11",
+      "question": "En proyectos grupales, ¿te sentís más cómodo organizando y repartiendo tareas, o concentrándote solo en tu parte técnica para que quede purete?",
+      "user_answer": "de lujo",
+      "scores": {
+        "trabajo_en_equipo": 2.0,
+        "liderazgo_gestion": 2.0
+      }
+    },
+    {
+      "question_id": "Q12",
+      "question": "Imaginate que tu mamá viene muy frustrada con un problema en su computadora. ¿Priorizaste arreglar el problema o te enfocaste en calmarla y explicarle el proceso con paciencia?",
+      "user_answer": "con calma",
+      "scores": {
+        "empatia_servicio": 5.0,
+        "compostura_bajo_presion": 6.0,
+        "resolucion_problemas": 3.0,
+        "habilidad_comunicacion": 4.0
+      }
+    },
+    {
+      "question_id": "Q13",
+      "question": "Imaginá que tenés dos opciones: 1) Diseñar y construir un auto futurista desde cero. 2) Agarrar un auto clásico y 'tunearlo' para que sea el más rápido y seguro de todos. ¿Qué desafío te divierte más?",
+      "user_answer": "autoclasico",
+      "scores": {
+        "creatividad_tecnica": 5.0,
+        "pensamiento_sistemico": 4.0,
+        "mentalidad_ciberseguridad": 2.0
+      }
+    },
+    {
+      "question_id": "Q14",
+      "question": "Si pudieras elegir, ¿preferirías trabajar en un proyecto que es muy estable y predecible, o en uno donde tenés que aprender tecnologías completamente nuevas con plazos ajustados?",
+      "user_answer": "aprender rapidamente",
+      "scores": {
+        "adaptabilidad": 7.0,
+        "aprendizaje_continuo": 8.0,
+        "metodico_estructurado": 2.0
+      }
+    },
+    {
+      "question_id": "Q15",
+      "question": "Cuando tenés que convencer o explicar una idea, ¿tu herramienta más fuerte son los números y la lógica, o las historias y las imágenes atractivas?",
+      "user_answer": "me gusta mas contar historias",
+      "scores": {
+        "habilidad_comunicacion": 8.0,
+        "creatividad_visual": 6.0,
+        "pensamiento_analitico": 2.0
+      }
+    },
+    {
+      "question_id": "Q16",
+      "question": "Si pudieras tener un 'superpoder' en tu futuro trabajo, ¿cuál elegirías? ¿El poder de resolver cualquier problema complejo vos solo, tener una estabilidad económica increíble, o ver que tu trabajo ayuda directamente a la gente de tu comunidad?",
+      "user_answer": "prfiero la eestabilidad economica",
+      "scores": {
+        "resolucion_problemas": 1.0,
+        "vision_de_negocio": 8.0,
+        "altruismo": 1.0
+      }
+    },
+    {
+      "question_id": "Q17",
+      "question": "Pensá en internet como una gran ciudad. ¿Qué te da más curiosidad? A) Diseñar las fachadas (webs), B) entender el sistema de calles y electricidad, C) planificar la seguridad, D) Planificar el proyecto como un todo.",
+      "user_answer": "b",
+      "scores": {
+        "creatividad_visual": 2.0,
+        "pensamiento_sistemico": 8.0,
+        "conocimiento_redes": 7.0,
+        "mentalidad_ciberseguridad": 3.0,
+        "liderazgo_gestion": 2.0,
+        "vision_de_negocio": 2.0
+      }
+    },
+    {
+      "question_id": "Q18",
+      "question": "¿Cuál es tu meta profesional en 5 años? ¿Te ves liderando un equipo, siendo el experto técnico más profundo, o emprendiendo y creando tu propia startup?",
+      "user_answer": "mi propio proyecto",
+      "scores": {
+        "liderazgo_gestion": 5.0,
+        "vision_de_negocio": 8.0,
+        "aprendizaje_continuo": 4.0
+      }
+    },
+    {
+      "question_id": "Q19",
+      "question": "Imaginate en el futuro, ya trabajando en tecnología. ¿Qué te haría sentir más orgulloso? ¿Ser la persona a la que todos consultan por un tema técnico muy difícil, liderar un equipo que lanzó un producto exitoso, o crear una solución que mejoró la vida de tu barrio?",
+      "user_answer": "liderar un producto",
+      "scores": {
+        "resolucion_problemas": 5.0,
+        "liderazgo_gestion": 8.0,
+        "altruismo": 3.0
+      }
+    },
+    {
+      "question_id": "Q20",
+      "question": "¿Qué tan cómodo te sentís con la idea de que en este mundo tech el aprendizaje es continuo y vas a tener que dedicar tiempo extra constantemente a certificarte o estudiar?",
+      "user_answer": "me gusta la idea",
+      "scores": {
+        "aprendizaje_continuo": 6.0,
+        "adaptabilidad": 5.0
+      }
+    }
+  ],
+  "puntuaciones": [
+    {
+      "question_id": "Q01",
+      "scores": {
+        "pensamiento_analitico": 5.0,
+        "resolucion_problemas": 5.0
+      }
+    },
+    {
+      "question_id": "Q02",
+      "scores": {
+        "pensamiento_sistemico": 7.0,
+        "resolucion_problemas": 5.0
+      }
+    },
+    {
+      "question_id": "Q03",
+      "scores": {
+        "habilidad_comunicacion": 3.0
+      }
+    },
+    {
+      "question_id": "Q04",
+      "scores": {
+        "pensamiento_sistemico": 5.0,
+        "gestion_cloud_infra": 6.0,
+        "conocimiento_redes": 4.0
+      }
+    },
+    {
+      "question_id": "Q05",
+      "scores": {
+        "atencion_al_detalle": 4.0,
+        "compostura_bajo_presion": 5.0,
+        "metodico_estructurado": 6.0,
+        "resolucion_problemas": 5.0
+      }
+    },
+    {
+      "question_id": "Q06",
+      "scores": {
+        "creatividad_visual": 3.0,
+        "empatia_servicio": 2.0,
+        "pensamiento_analitico": 4.0
+      }
+    },
+    {
+      "question_id": "Q07",
+      "scores": {
+        "altruismo": 2.0,
+        "resolucion_problemas": 3.0,
+        "creatividad_tecnica": 2.0,
+        "vision_de_negocio": 1.0
+      }
+    },
+    {
+      "question_id": "Q08",
+      "scores": {
+        "creatividad_visual": 8.0,
+        "creatividad_tecnica": 2.0,
+        "pensamiento_sistemico": 1.0
+      }
+    },
+    {
+      "question_id": "Q09",
+      "scores": {
+        "creatividad_visual": 7.0,
+        "resolucion_problemas": 6.0,
+        "pensamiento_sistemico": 8.0
+      }
+    },
+    {
+      "question_id": "Q10",
+      "scores": {
+        "mentalidad_ciberseguridad": 1.0,
+        "habilidad_programacion": 1.0,
+        "aprendizaje_continuo": 5.0
+      }
+    },
+    {
+      "question_id": "Q11",
+      "scores": {
+        "trabajo_en_equipo": 2.0,
+        "liderazgo_gestion": 2.0
+      }
+    },
+    {
+      "question_id": "Q12",
+      "scores": {
+        "empatia_servicio": 5.0,
+        "compostura_bajo_presion": 6.0,
+        "resolucion_problemas": 3.0,
+        "habilidad_comunicacion": 4.0
+      }
+    },
+    {
+      "question_id": "Q13",
+      "scores": {
+        "creatividad_tecnica": 5.0,
+        "pensamiento_sistemico": 4.0,
+        "mentalidad_ciberseguridad": 2.0
+      }
+    },
+    {
+      "question_id": "Q14",
+      "scores": {
+        "adaptabilidad": 7.0,
+        "aprendizaje_continuo": 8.0,
+        "metodico_estructurado": 2.0
+      }
+    },
+    {
+      "question_id": "Q15",
+      "scores": {
+        "habilidad_comunicacion": 8.0,
+        "creatividad_visual": 6.0,
+        "pensamiento_analitico": 2.0
+      }
+    },
+    {
+      "question_id": "Q16",
+      "scores": {
+        "resolucion_problemas": 1.0,
+        "vision_de_negocio": 8.0,
+        "altruismo": 1.0
+      }
+    },
+    {
+      "question_id": "Q17",
+      "scores": {
+        "creatividad_visual": 2.0,
+        "pensamiento_sistemico": 8.0,
+        "conocimiento_redes": 7.0,
+        "mentalidad_ciberseguridad": 3.0,
+        "liderazgo_gestion": 2.0,
+        "vision_de_negocio": 2.0
+      }
+    },
+    {
+      "question_id": "Q18",
+      "scores": {
+        "liderazgo_gestion": 5.0,
+        "vision_de_negocio": 8.0,
+        "aprendizaje_continuo": 4.0
+      }
+    },
+    {
+      "question_id": "Q19",
+      "scores": {
+        "resolucion_problemas": 5.0,
+        "liderazgo_gestion": 8.0,
+        "altruismo": 3.0
+      }
+    },
+    {
+      "question_id": "Q20",
+      "scores": {
+        "aprendizaje_continuo": 6.0,
+        "adaptabilidad": 5.0
+      }
+    }
+  ]
+}

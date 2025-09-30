@@ -155,7 +155,7 @@ def main():
     print("Type 'quit' or 'exit' to end the conversation.")
     print("-" * 50)
 
-    user_id = input("¿Mba'eteko pio? Bienvenido a itti Academy! ¿Cuál es tu nombre? : ").strip()
+    user_id = input("¿Mba'eteko pio? Bienvenido a itti Academy! Usuario: ").strip()
     if not user_id:
         user_id = "cli_user"
 

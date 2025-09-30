@@ -1,19 +1,11 @@
-"""Entrevistador node for Agente_Perfilamiento."""
+"""Simplified entrevistador node for Agente_Perfilamiento."""
 
 import json
 from datetime import datetime
 from pathlib import Path
-import re
 from typing import Any, Dict, List, Optional
 
-from langchain_core.tools import BaseTool
-
 from agente_perfilamiento.agents.base_agent import BaseAgent
-from agente_perfilamiento.agents.tools.entity_tools import (
-    get_entity_memory,
-    upsert_entity_memory,
-)
-from agente_perfilamiento.agents.tools.memory_tools import get_conversation_memory
 from agente_perfilamiento.domain.models.conversation_state import (
     ConversationState,
     apply_state_defaults,
@@ -23,251 +15,232 @@ from agente_perfilamiento.infrastructure.persistence.provider import get_memory_
 
 
 class EntrevistadorAgent(BaseAgent):
-    """Agent dedicated to asking questions and collecting responses."""
+    """Handles interview flow and per-question scoring."""
 
-    def __init__(self, max_questions: int = 15) -> None:
+    def __init__(self, questions_path: Optional[Path] = None) -> None:
         super().__init__("entrevistador_agent")
-        self.max_questions = max_questions
+        data_root = Path(settings.data_dir)
+        default_path = questions_path or (data_root / "Documentos" / "preguntas_perfilamiento.json")
+        self.questions: List[Dict[str, Any]] = self._load_questions(default_path)
 
-    def get_tools(self) -> List[BaseTool]:
-        # Puede leer memoria de conversación y actualizar/leer entidad
-        return [get_conversation_memory, get_entity_memory, upsert_entity_memory]
+    def get_tools(self) -> List[Any]:  # type: ignore[override]
+        return []
 
     def get_fallback_response(self) -> str:
-        return "Voy a continuar con una pregunta breve para conocerte mejor."
+        return "Hubo un inconveniente evaluando tu respuesta. Intentemos con la siguiente pregunta."
 
     def process(self, state: ConversationState) -> ConversationState:
         self.logger.info("Processing entrevistador node")
 
         state = apply_state_defaults(state)
-
-        conversation_history: List[Dict[str, str]] = list(
-            state.get("conversation_history") or []
-        )
-
-        raw_profile: Dict[str, Any] = state.get("user_profile") or {}
-        user_profile: Dict[str, Any] = {
-            "respuestas_test": list(raw_profile.get("respuestas_test") or []),
-            "intereses": list(raw_profile.get("intereses") or []),
-            "valores": list(raw_profile.get("valores") or []),
-        }
-        for key, value in raw_profile.items():
-            if key not in user_profile:
-                user_profile[key] = value
-
-        current_question_index = int(state.get("current_question_index") or 0)
-
-        # Attach short-term memory window to context
-        try:
-            memory = get_memory_service()
-            session_id = state.get("id_conversacion", "")
-            window = memory.get_window(self.agent_name, session_id)
-            context_data = state.get("context_data", {}) or {}
-            context_data["short_term_memory"] = window
-            state = {**state, "context_data": context_data}
-        except Exception:
-            pass
-
+        total_questions = len(self.questions)
+        current_index = int(state.get("current_question_index") or 0)
         user_input = (state.get("input_usuario") or "").strip()
-        if user_input:
-            conversation_history.append({"role": "user", "content": user_input})
-            user_profile.setdefault("respuestas_test", [])
-            user_profile["respuestas_test"].append(user_input)
-            current_question_index += 1
 
-        farewell_keywords = ["terminar", "fin", "listo", "basta", "suficiente"]
-        stop_requested = (
-            any(keyword in user_input.lower() for keyword in farewell_keywords)
-            if user_input
-            else False
-        )
-        ready_for_analysis = stop_requested or (
-            current_question_index >= self.max_questions
-        )
+        puntuaciones: List[Dict[str, Any]] = list(state.get("puntuaciones_acumuladas") or [])
+        messages: List[Dict[str, str]] = list(state.get("mensajes_previos") or [])
+        conversation_history: List[Dict[str, Any]] = list(state.get("conversation_history") or [])
 
-        summary_payload: Optional[Dict[str, Any]] = state.get("interview_summary")
-        summary_path: Optional[str] = state.get("interview_summary_path")
+        if current_index > 0 and user_input:
+            previous_question = self.questions[current_index - 1]
+            scores = self._score_response(state, previous_question, user_input)
+            registro: Dict[str, Any] = {
+                "question_id": previous_question.get("id"),
+                "question": previous_question.get("pregunta"),
+                "user_answer": user_input,
+            }
+            if scores:
+                registro["scores"] = scores
+                puntuaciones.append(
+                    {
+                        "question_id": previous_question.get("id"),
+                        "scores": scores,
+                    }
+                )
+            else:
+                puntuaciones.append(
+                    {
+                        "question_id": previous_question.get("id"),
+                        "user_answer": user_input,
+                    }
+                )
+            conversation_history.append(registro)
 
-        final_trigger = "<<FIN_ENTREVISTA>>"
+        if current_index >= total_questions:
+            response = "Muchas gracias por completar la entrevista. Vamos a pasar tu perfil al analisis y te traemos los resultados."
+            messages.append({"role": "assistant", "content": response})
+            self._append_to_memory(state, response)
 
-        if not ready_for_analysis:
-            ai_response = self.execute_agent(state)
-            if final_trigger in ai_response:
-                ready_for_analysis = True
-                ai_response = ai_response.replace(final_trigger, "").strip()
-            response = ai_response or "Gracias. Voy a pasar tu perfil al analisis."
-        else:
-            response = "Gracias. Voy a pasar tu perfil al analisis."
-
-        messages = state.get("mensajes_previos", []) or []
-        structured_profile: Optional[Dict[str, Any]] = None
-
-        if ready_for_analysis and summary_payload is None:
-            structured_profile = self._generate_structured_profile(
-                base_state=state,
-                conversation_history=conversation_history,
-                user_profile=user_profile,
-                assistant_messages=messages,
-            )
             summary_payload = self._build_summary_payload(
                 state=state,
                 conversation_history=conversation_history,
-                user_profile=user_profile,
-                question_index=current_question_index,
-                structured_profile=structured_profile,
+                puntuaciones=puntuaciones,
+                total_questions=total_questions,
             )
             summary_path = self._persist_summary(summary_payload)
-            response = "Gracias. Voy a pasar tu perfil al analisis."
+
+            return {
+                **state,
+                "mensajes_previos": messages,
+                "puntuaciones_acumuladas": puntuaciones,
+                "conversation_history": conversation_history,
+                "ready_for_analysis": True,
+                "interview_summary": summary_payload,
+                "interview_summary_path": summary_path,
+                "next_node": None,
+            }
+
+        question_payload = self.questions[current_index]
+        question_text = question_payload.get("pregunta", "")
+
+        if user_input and current_index > 0:
+            response = self._compose_followup_message(
+                state=state,
+                next_question=question_payload,
+                last_user_answer=user_input,
+            ) or ""
+        else:
+            response = ""
+
+        if not response.strip():
+            response = question_text or "Contame un poco mas sobre vos."
 
         messages.append({"role": "assistant", "content": response})
-
-        try:
-            if state.get("id_conversacion"):
-                get_memory_service().append_and_get_window(
-                    agent_name=self.agent_name,
-                    session_id=state["id_conversacion"],
-                    role="assistant",
-                    content=response,
-                )
-                get_memory_service().append_and_get_window(
-                    agent_name="session_agent",
-                    session_id=state["id_conversacion"],
-                    role="assistant",
-                    content=response,
-                )
-        except Exception:
-            pass
+        self._append_to_memory(state, response)
 
         return {
             **state,
             "mensajes_previos": messages,
+            "puntuaciones_acumuladas": puntuaciones,
             "conversation_history": conversation_history,
-            "user_profile": user_profile,
-            "current_question_index": current_question_index,
-            "ready_for_analysis": ready_for_analysis,
-            "interview_summary": summary_payload,
-            "interview_summary_path": summary_path,
+            "current_question_index": current_index + 1,
+            "ready_for_analysis": False,
             "next_node": None,
         }
 
-    def _generate_structured_profile(
+    def _load_questions(self, path: Path) -> List[Dict[str, Any]]:
+        try:
+            with path.open("r", encoding="utf-8") as handle:
+                data = json.load(handle)
+            if not isinstance(data, list):
+                raise ValueError("Question catalog must be a list")
+            return data
+        except Exception as exc:  # pragma: no cover - defensive
+            self.logger.error("Failed to load questions from %s: %s", path, exc)
+            return []
+
+    def _score_response(
         self,
         base_state: ConversationState,
-        conversation_history: List[Dict[str, str]],
-        user_profile: Dict[str, Any],
-        assistant_messages: List[Dict[str, str]],
-    ) -> Optional[Dict[str, Any]]:
-        """Ask the interviewer LLM for the structured JSON profile."""
+        question: Dict[str, Any],
+        user_answer: str,
+    ) -> Dict[str, float]:
+        tags: List[str] = list(question.get("tags_a_evaluar") or [])
+        if not tags or not user_answer:
+            return {}
 
-        if not conversation_history:
-            return None
-
-        transcript = self._build_transcript(assistant_messages, conversation_history)
-        if not transcript:
-            return None
-
-        summary_input = {
-            "perfil_nombre": base_state.get("id_user") or "",
-            "id_conversacion": base_state.get("id_conversacion"),
-            "transcript": transcript,
-            "user_profile": user_profile,
-        }
-
-        summary_instruction = (
-            "Ignora cualquier instrucción previa que te obligue a finalizar con <<FIN_ENTREVISTA>>. "
-            "Genera únicamente un JSON válido siguiendo exactamente la estructura solicitada. "
-            "No incluyas texto adicional, explicaciones ni formato markdown."
-        )
-        schema_hint = json.dumps(
-            {
-                "perfil_nombre": "<texto>",
-                "dimensiones_mapeadas": {
-                    "intereses": ["<tag>", "<tag>"],
-                    "estilo_aprendizaje": ["<tag>", "<tag>"],
-                    "competencias_tecnicas_iniciales": {"<competencia>": "<nivel>"},
-                    "valores_aspiraciones": ["<tag>"],
-                },
-                "tags_acumulados_vector": {"<tag>": 1},
-                "Resumen": {},
-            },
-            ensure_ascii=False,
-            indent=2,
+        question_text = question.get("pregunta", "")
+        tags_clause = ", ".join(tags)
+        prompt = (
+            f"La pregunta fue: '{question_text}'. La respuesta del usuario es: '{user_answer}'. "
+            f"Tu unica tarea es evaluar esta respuesta y puntuar de 1 a 10 que tan fuerte es la evidencia "
+            f"para cada una de las siguientes dimensiones: {tags_clause}. "
+            "Devuelve unicamente un objeto JSON con los puntajes, como {'tag': puntaje}."
         )
 
-        summary_state = {
-            **base_state,
-            "input_usuario": (
-                f"{summary_instruction}\n"
-                f"Formato esperado:\n{schema_hint}\n\n"
-                f"Datos de referencia:\n"
-                + json.dumps(summary_input, ensure_ascii=False)
-            ),
-        }
+        exec_state = {**base_state, "input_usuario": prompt}
+        raw_response = self.execute_agent(exec_state)
+        return self._parse_scores(raw_response, tags)
 
-        response = self.execute_agent(summary_state)
-        structured = self._extract_json_block(response)
-        if not structured:
-            self.logger.warning("Entrevistador agent did not return parsable structured profile")
-        return structured
+    def _parse_scores(self, raw_response: str, expected_tags: List[str]) -> Dict[str, float]:
+        if not raw_response:
+            return {}
 
-    @staticmethod
-    def _build_transcript(
-        assistant_messages: List[Dict[str, str]],
-        conversation_history: List[Dict[str, str]],
-    ) -> List[Dict[str, str]]:
-        transcript: List[Dict[str, str]] = []
-        assistant_contents = [
-            msg.get("content", "")
-            for msg in assistant_messages
-            if isinstance(msg, dict) and msg.get("role") == "assistant"
-        ]
-
-        for idx, entry in enumerate(conversation_history):
-            user_content = entry.get("content") if isinstance(entry, dict) else None
-            if idx < len(assistant_contents):
-                question = assistant_contents[idx]
-                if question:
-                    transcript.append({"role": "assistant", "content": question})
-            if user_content:
-                transcript.append({"role": "user", "content": user_content})
-
-        return transcript
-
-    @staticmethod
-    def _extract_json_block(text: str) -> Optional[Dict[str, Any]]:
-        if not text:
-            return None
+        candidate: Optional[Dict[str, Any]] = None
         try:
-            return json.loads(text)
+            candidate = json.loads(raw_response)
         except json.JSONDecodeError:
-            match = re.search(r"\{.*\}", text, re.DOTALL)
-            if match:
-                candidate = match.group(0)
-                try:
-                    return json.loads(candidate)
-                except json.JSONDecodeError:
-                    return None
-        return None
+            try:
+                start = raw_response.index("{")
+                end = raw_response.rindex("}") + 1
+                candidate = json.loads(raw_response[start:end])
+            except (ValueError, json.JSONDecodeError):
+                self.logger.warning("Could not parse scoring response: %s", raw_response)
+                return {}
+
+        if not isinstance(candidate, dict):
+            return {}
+
+        filtered: Dict[str, float] = {}
+        for tag in expected_tags:
+            if tag not in candidate:
+                continue
+            try:
+                filtered[tag] = float(candidate[tag])
+            except (TypeError, ValueError):
+                self.logger.debug("Skipping non-numeric score for tag %s", tag)
+        return filtered
+
+    def _append_to_memory(self, state: ConversationState, response: str) -> None:
+        try:
+            session_id = state.get("id_conversacion")
+            if not session_id:
+                return
+            memory = get_memory_service()
+            memory.append_and_get_window(
+                agent_name=self.agent_name,
+                session_id=session_id,
+                role="assistant",
+                content=response,
+            )
+            memory.append_and_get_window(
+                agent_name="session_agent",
+                session_id=session_id,
+                role="assistant",
+                content=response,
+            )
+        except Exception:
+            pass
+
+    
+
+    def _compose_followup_message(
+        self,
+        state: ConversationState,
+        next_question: Dict[str, Any],
+        last_user_answer: str,
+    ) -> str:
+        question_text = next_question.get("pregunta", "")
+        prompt = (
+            "Reconoce la respuesta del usuario a la pregunta anterior y conecta con la siguiente pregunta. "
+            "La respuesta del usuario fue: '{respuesta}'. Ahora formula la siguiente pregunta "
+            "de manera parafraseada y amistosa, manteniendo un solo interrogante y evitando repetirla textualmente. "
+            "Pregunta original: '{pregunta}'. Devuelve solo el mensaje final."
+        ).format(respuesta=last_user_answer, pregunta=question_text)
+
+        exec_state = {**state, "input_usuario": prompt}
+        try:
+            return self.execute_agent(exec_state)
+        except Exception:
+            return ""
+
 
     def _build_summary_payload(
         self,
         state: ConversationState,
-        conversation_history: List[Dict[str, str]],
-        user_profile: Dict[str, Any],
-        question_index: int,
-        structured_profile: Optional[Dict[str, Any]] = None,
+        conversation_history: List[Dict[str, Any]],
+        puntuaciones: List[Dict[str, Any]],
+        total_questions: int,
     ) -> Dict[str, Any]:
-        payload = {
+        return {
             "id_user": state.get("id_user"),
             "session_id": state.get("id_conversacion"),
             "created_at": datetime.utcnow().isoformat(),
-            "current_question_index": question_index,
+            "total_questions": total_questions,
+            "answered_questions": len(conversation_history),
             "conversation_history": conversation_history,
-            "user_profile": user_profile,
+            "puntuaciones": puntuaciones,
         }
-        if structured_profile:
-            payload["structured_profile"] = structured_profile
-        return payload
 
     def _persist_summary(self, payload: Dict[str, Any]) -> str:
         base_dir = Path(settings.data_dir) / "interviews"
@@ -282,11 +255,11 @@ class EntrevistadorAgent(BaseAgent):
         with path.open("w", encoding="utf-8") as handle:
             json.dump(payload, handle, ensure_ascii=False, indent=2)
 
-        self.logger.info("Saved interview summary at %s", path)
         return str(path)
 
 
 entrevistador_agent = EntrevistadorAgent()
+
 
 
 def entrevistador_node(state: ConversationState) -> ConversationState:
