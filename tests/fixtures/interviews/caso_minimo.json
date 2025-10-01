@@ -1,0 +1,11 @@
+{
+  "name": "caso_minimo",
+  "default_answer": "ok",
+  "keepalive_input": "ok",
+  "answers_by_id": {
+    "Q01": "Sí, me quedo hasta resolverlo.",
+    "Q02": "Me gusta abrir y entender cómo funciona.",
+    "Q03": "Me entienden bien, suelo explicar con ejemplos."
+  }
+}
+

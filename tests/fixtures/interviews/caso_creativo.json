@@ -1,0 +1,12 @@
+{
+  "name": "caso_creativo",
+  "default_answer": "me encanta crear cosas y resolver problemas con diseño",
+  "keepalive_input": "seguimos",
+  "answers_by_id": {
+    "Q01": "Sí, los acertijos me atrapan hasta resolverlos.",
+    "Q02": "Prefiero abrir y entender por dentro.",
+    "Q03": "Suelo explicar con metáforas y ejemplos.",
+    "Q06": "La última app que me sorprendió fue una de diseño colaborativo."
+  }
+}
+

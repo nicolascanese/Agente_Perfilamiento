@@ -1,0 +1,204 @@
+{
+  "id_user": "test_user",
+  "session_id": "76cb2093-e071-40d4-8b3c-b18035e860c7",
+  "created_at": "2025-10-01T15:16:17.336071",
+  "vector_usuario": {
+    "pensamiento_analitico": 6.0,
+    "resolucion_problemas": 6.0,
+    "pensamiento_sistemico": 6.0,
+    "habilidad_comunicacion": 6.0,
+    "gestion_cloud_infra": 6.0,
+    "conocimiento_redes": 6.0,
+    "atencion_al_detalle": 6.0,
+    "compostura_bajo_presion": 6.0,
+    "metodico_estructurado": 6.0,
+    "creatividad_visual": 6.0,
+    "empatia_servicio": 6.0,
+    "altruismo": 6.0,
+    "creatividad_tecnica": 6.0,
+    "vision_de_negocio": 6.0,
+    "mentalidad_ciberseguridad": 6.0,
+    "habilidad_programacion": 6.0,
+    "aprendizaje_continuo": 6.0,
+    "trabajo_en_equipo": 6.0,
+    "liderazgo_gestion": 6.0,
+    "adaptabilidad": 6.0
+  },
+  "top_carreras": [
+    {
+      "carrera": "Especialista en Cloud Computing",
+      "score": 94.37609832764248
+    },
+    {
+      "carrera": "Desarrollador de Software",
+      "score": 94.22947856627714
+    },
+    {
+      "carrera": "Analista de Ciberseguridad",
+      "score": 94.1182105009053
+    }
+  ],
+  "puntuaciones": [
+    {
+      "question_id": "Q01",
+      "scores": {
+        "pensamiento_analitico": 6.0,
+        "resolucion_problemas": 6.0
+      }
+    },
+    {
+      "question_id": "Q02",
+      "scores": {
+        "pensamiento_sistemico": 6.0,
+        "resolucion_problemas": 6.0
+      }
+    },
+    {
+      "question_id": "Q03",
+      "scores": {
+        "habilidad_comunicacion": 6.0
+      }
+    },
+    {
+      "question_id": "Q04",
+      "scores": {
+        "pensamiento_sistemico": 6.0,
+        "gestion_cloud_infra": 6.0,
+        "conocimiento_redes": 6.0
+      }
+    },
+    {
+      "question_id": "Q05",
+      "scores": {
+        "atencion_al_detalle": 6.0,
+        "compostura_bajo_presion": 6.0,
+        "metodico_estructurado": 6.0,
+        "resolucion_problemas": 6.0
+      }
+    },
+    {
+      "question_id": "Q06",
+      "scores": {
+        "creatividad_visual": 6.0,
+        "empatia_servicio": 6.0,
+        "pensamiento_analitico": 6.0
+      }
+    },
+    {
+      "question_id": "Q07",
+      "scores": {
+        "altruismo": 6.0,
+        "resolucion_problemas": 6.0,
+        "creatividad_tecnica": 6.0,
+        "vision_de_negocio": 6.0
+      }
+    },
+    {
+      "question_id": "Q08",
+      "scores": {
+        "creatividad_visual": 6.0,
+        "creatividad_tecnica": 6.0,
+        "pensamiento_sistemico": 6.0
+      }
+    },
+    {
+      "question_id": "Q09",
+      "scores": {
+        "creatividad_visual": 6.0,
+        "resolucion_problemas": 6.0,
+        "pensamiento_sistemico": 6.0
+      }
+    },
+    {
+      "question_id": "Q10",
+      "scores": {
+        "mentalidad_ciberseguridad": 6.0,
+        "habilidad_programacion": 6.0,
+        "aprendizaje_continuo": 6.0
+      }
+    },
+    {
+      "question_id": "Q11",
+      "scores": {
+        "trabajo_en_equipo": 6.0,
+        "liderazgo_gestion": 6.0
+      }
+    },
+    {
+      "question_id": "Q12",
+      "scores": {
+        "empatia_servicio": 6.0,
+        "compostura_bajo_presion": 6.0,
+        "resolucion_problemas": 6.0,
+        "habilidad_comunicacion": 6.0
+      }
+    },
+    {
+      "question_id": "Q13",
+      "scores": {
+        "creatividad_tecnica": 6.0,
+        "pensamiento_sistemico": 6.0,
+        "mentalidad_ciberseguridad": 6.0
+      }
+    },
+    {
+      "question_id": "Q14",
+      "scores": {
+        "adaptabilidad": 6.0,
+        "aprendizaje_continuo": 6.0,
+        "metodico_estructurado": 6.0
+      }
+    },
+    {
+      "question_id": "Q15",
+      "scores": {
+        "habilidad_comunicacion": 6.0,
+        "creatividad_visual": 6.0,
+        "pensamiento_analitico": 6.0
+      }
+    },
+    {
+      "question_id": "Q16",
+      "scores": {
+        "resolucion_problemas": 6.0,
+        "vision_de_negocio": 6.0,
+        "altruismo": 6.0
+      }
+    },
+    {
+      "question_id": "Q17",
+      "scores": {
+        "creatividad_visual": 6.0,
+        "pensamiento_sistemico": 6.0,
+        "conocimiento_redes": 6.0,
+        "mentalidad_ciberseguridad": 6.0,
+        "liderazgo_gestion": 6.0,
+        "vision_de_negocio": 6.0
+      }
+    },
+    {
+      "question_id": "Q18",
+      "scores": {
+        "liderazgo_gestion": 6.0,
+        "vision_de_negocio": 6.0,
+        "aprendizaje_continuo": 6.0
+      }
+    },
+    {
+      "question_id": "Q19",
+      "scores": {
+        "resolucion_problemas": 6.0,
+        "liderazgo_gestion": 6.0,
+        "altruismo": 6.0
+      }
+    },
+    {
+      "question_id": "Q20",
+      "scores": {
+        "aprendizaje_continuo": 6.0,
+        "adaptabilidad": 6.0
+      }
+    }
+  ],
+  "interview_summary_path": "data\\interviews\\test_user_76cb2093-e071-40d4-8b3c-b18035e860c7_20251001151617.json"
+}

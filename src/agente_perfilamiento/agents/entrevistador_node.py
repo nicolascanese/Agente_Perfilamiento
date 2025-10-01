@@ -1,4 +1,4 @@
-"""Simplified entrevistador node for Agente_Perfilamiento."""
+﻿"""Simplified entrevistador node for Agente_Perfilamiento."""
 
 import json
 from datetime import datetime
@@ -15,7 +15,7 @@ from agente_perfilamiento.infrastructure.persistence.provider import get_memory_
 
 
 class EntrevistadorAgent(BaseAgent):
-    """Handles interview flow and per-question scoring."""
+    """Handles interview flow and per-question scoring via LLM coordination."""
 
     def __init__(self, questions_path: Optional[Path] = None) -> None:
         super().__init__("entrevistador_agent")
@@ -34,89 +34,208 @@ class EntrevistadorAgent(BaseAgent):
 
         state = apply_state_defaults(state)
         total_questions = len(self.questions)
-        current_index = int(state.get("current_question_index") or 0)
-        user_input = (state.get("input_usuario") or "").strip()
 
-        puntuaciones: List[Dict[str, Any]] = list(state.get("puntuaciones_acumuladas") or [])
         messages: List[Dict[str, str]] = list(state.get("mensajes_previos") or [])
         conversation_history: List[Dict[str, Any]] = list(state.get("conversation_history") or [])
+        puntuaciones: List[Dict[str, Any]] = list(state.get("puntuaciones_acumuladas") or [])
+        user_input = (state.get("input_usuario") or "").strip()
 
-        if current_index > 0 and user_input:
-            previous_question = self.questions[current_index - 1]
-            scores = self._score_response(state, previous_question, user_input)
+        if total_questions == 0:
+            assistant_reply = "Por ahora no tengo preguntas configuradas. Gracias por tu tiempo."
+            messages.append({"role": "assistant", "content": assistant_reply})
+            result: ConversationState = {
+                **state,
+                "mensajes_previos": messages,
+                "conversation_history": conversation_history,
+                "puntuaciones_acumuladas": puntuaciones,
+                "awaiting_score": False,
+                "need_next_question": False,
+                "ready_for_analysis": True,
+                "next_node": None,
+            }
+            self._append_to_memory(state, assistant_reply)
+            return result
+
+        current_index = int(state.get("current_question_index") or 0)
+        if current_index < 0:
+            current_index = 0
+        if current_index > total_questions:
+            current_index = total_questions
+
+        awaiting_score = bool(state.get("awaiting_score"))
+        # Guard: if a question was asked (tracked via current_question_index)
+        # but not yet evaluated (conversation_history shorter), and we received
+        # user input, treat this turn as a scoring turn even if the flag was lost.
+        asked_count = max(0, current_index)
+        answered_count = len(conversation_history)
+        if not awaiting_score and user_input and asked_count > answered_count:
+            awaiting_score = True
+
+        evaluate_index = current_index - 1 if awaiting_score else None
+        question_to_evaluate = self._get_question(evaluate_index)
+        if awaiting_score and question_to_evaluate is None:
+            self.logger.warning("Awaiting score without a matching question. Resetting state.")
+            awaiting_score = False
+            evaluate_index = None
+            question_to_evaluate = None
+
+        retry = awaiting_score and not user_input
+        next_question_payload = (
+            question_to_evaluate if retry else self._get_question(current_index)
+        )
+
+        if not awaiting_score and next_question_payload is None:
+            completion = self._build_completion_message()
+            messages.append({"role": "assistant", "content": completion})
+            ready_for_analysis = True
+            summary_payload = state.get("interview_summary")
+            summary_path = state.get("interview_summary_path")
+            if summary_payload is None:
+                summary_payload = self._build_summary_payload(
+                    state=state,
+                    conversation_history=conversation_history,
+                    puntuaciones=puntuaciones,
+                    total_questions=total_questions,
+                )
+                summary_path = self._persist_summary(summary_payload)
+            result = {
+                **state,
+                "mensajes_previos": messages,
+                "conversation_history": conversation_history,
+                "puntuaciones_acumuladas": puntuaciones,
+                "current_question_index": current_index,
+                "awaiting_score": False,
+                "need_next_question": False,
+                "ready_for_analysis": ready_for_analysis,
+                "interview_summary": summary_payload,
+                "interview_summary_path": summary_path,
+                "next_node": None,
+            }
+            self._append_to_memory(state, completion)
+            return result
+
+        llm_payload = self._build_llm_payload(
+            messages=messages,
+            user_input=user_input,
+            question_to_evaluate=question_to_evaluate,
+            next_question=next_question_payload,
+            awaiting_score=awaiting_score,
+            retry=retry,
+        )
+        llm_result = self._invoke_llm(state, llm_payload)
+        assistant_reply = None
+        scores: Dict[str, float] = {}
+        if llm_result:
+            assistant_reply = llm_result.get("assistant_reply")
+            scores = self._filter_scores(llm_result.get("scores"), question_to_evaluate)
+        if not assistant_reply:
+            assistant_reply = self.get_fallback_response()
+
+        # Enforce not showing scores to the user: sanitize any leaked scoring text
+        fallback_question_text = (
+            (next_question_payload or {}).get("pregunta") if next_question_payload else None
+        )
+        assistant_reply = self._sanitize_assistant_reply(assistant_reply, fallback_question_text)
+
+        if awaiting_score and not retry and question_to_evaluate:
             registro: Dict[str, Any] = {
-                "question_id": previous_question.get("id"),
-                "question": previous_question.get("pregunta"),
+                "question_id": question_to_evaluate.get("id"),
+                "question": question_to_evaluate.get("pregunta"),
                 "user_answer": user_input,
             }
             if scores:
                 registro["scores"] = scores
                 puntuaciones.append(
                     {
-                        "question_id": previous_question.get("id"),
+                        "question_id": question_to_evaluate.get("id"),
                         "scores": scores,
                     }
                 )
             else:
                 puntuaciones.append(
                     {
-                        "question_id": previous_question.get("id"),
+                        "question_id": question_to_evaluate.get("id"),
                         "user_answer": user_input,
                     }
                 )
             conversation_history.append(registro)
-
-        if current_index >= total_questions:
-            response = "Muchas gracias por completar la entrevista. Vamos a pasar tu perfil al analisis y te traemos los resultados."
-            messages.append({"role": "assistant", "content": response})
-            self._append_to_memory(state, response)
-
-            summary_payload = self._build_summary_payload(
-                state=state,
-                conversation_history=conversation_history,
-                puntuaciones=puntuaciones,
-                total_questions=total_questions,
-            )
-            summary_path = self._persist_summary(summary_payload)
-
-            return {
-                **state,
-                "mensajes_previos": messages,
-                "puntuaciones_acumuladas": puntuaciones,
-                "conversation_history": conversation_history,
-                "ready_for_analysis": True,
-                "interview_summary": summary_payload,
-                "interview_summary_path": summary_path,
-                "next_node": None,
+            memo = {
+                "question_id": question_to_evaluate.get("id"),
+                "user_answer": user_input,
             }
+            if scores:
+                memo["scores"] = scores
+            self._append_to_memory(state, json.dumps(memo, ensure_ascii=False))
 
-        question_payload = self.questions[current_index]
-        question_text = question_payload.get("pregunta", "")
+        messages.append({"role": "assistant", "content": assistant_reply})
+        self._append_to_memory(state, assistant_reply)
 
-        if user_input and current_index > 0:
-            response = self._compose_followup_message(
-                state=state,
-                next_question=question_payload,
-                last_user_answer=user_input,
-            ) or ""
+        ready_for_analysis = bool(state.get("ready_for_analysis") or False)
+        summary_payload = state.get("interview_summary")
+        summary_path = state.get("interview_summary_path")
+
+        if retry:
+            new_current_index = max(0, current_index)
+            awaiting_score_after = True
         else:
-            response = ""
+            if next_question_payload is not None:
+                new_current_index = min(current_index + 1, total_questions)
+                awaiting_score_after = True
+            else:
+                new_current_index = current_index
+                awaiting_score_after = False
 
-        if not response.strip():
-            response = question_text or "Contame un poco mas sobre vos."
+        if not awaiting_score_after and not retry:
+            ready_for_analysis = True
+            if summary_payload is None:
+                summary_payload = self._build_summary_payload(
+                    state=state,
+                    conversation_history=conversation_history,
+                    puntuaciones=puntuaciones,
+                    total_questions=total_questions,
+                )
+                summary_path = self._persist_summary(summary_payload)
 
-        messages.append({"role": "assistant", "content": response})
-        self._append_to_memory(state, response)
-
-        return {
+        result = {
             **state,
             "mensajes_previos": messages,
-            "puntuaciones_acumuladas": puntuaciones,
             "conversation_history": conversation_history,
-            "current_question_index": current_index + 1,
-            "ready_for_analysis": False,
+            "puntuaciones_acumuladas": puntuaciones,
+            "current_question_index": new_current_index,
+            "awaiting_score": awaiting_score_after,
+            "need_next_question": retry,
+            "ready_for_analysis": ready_for_analysis,
+            "interview_summary": summary_payload,
+            "interview_summary_path": summary_path,
             "next_node": None,
         }
+        return result
+
+    def _sanitize_assistant_reply(self, reply: str, fallback_question: Optional[str]) -> str:
+        """Remove any explicit score listings from assistant reply.
+
+        If the sanitized text is empty or clearly listing scores, fallback to asking
+        the next question plainly.
+        """
+        try:
+            import re
+            lines = [l for l in (reply or '').splitlines()]
+            cleaned: List[str] = []
+            patt_bullet_score = re.compile(r"^\s*[-*]\s*[^:]{1,40}:\s*\d{1,2}\.?\s*$", re.IGNORECASE)
+            patt_mentions = re.compile(r"puntaje|puntajes|scores?", re.IGNORECASE)
+            for l in lines:
+                if patt_bullet_score.search(l):
+                    continue
+                if patt_mentions.search(l):
+                    continue
+                cleaned.append(l)
+            text = "\n".join([s for s in cleaned if s.strip()])
+            text = text.strip()
+            if len(text) < 5 and fallback_question:
+                return f"De lujo. {fallback_question}"
+            return text or (f"Dale nomas. {fallback_question}" if fallback_question else reply)
+        except Exception:
+            return reply
 
     def _load_questions(self, path: Path) -> List[Dict[str, Any]]:
         try:
@@ -129,33 +248,54 @@ class EntrevistadorAgent(BaseAgent):
             self.logger.error("Failed to load questions from %s: %s", path, exc)
             return []
 
-    def _score_response(
+    def _build_llm_payload(
         self,
-        base_state: ConversationState,
-        question: Dict[str, Any],
-        user_answer: str,
-    ) -> Dict[str, float]:
-        tags: List[str] = list(question.get("tags_a_evaluar") or [])
-        if not tags or not user_answer:
-            return {}
+        messages: List[Dict[str, str]],
+        user_input: str,
+        question_to_evaluate: Optional[Dict[str, Any]],
+        next_question: Optional[Dict[str, Any]],
+        awaiting_score: bool,
+        retry: bool,
+    ) -> Dict[str, Any]:
+        recent_messages: List[Dict[str, str]] = []
+        for item in messages[-6:]:
+            if not isinstance(item, dict):
+                continue
+            role = item.get("role")
+            content = item.get("content")
+            if isinstance(role, str) and isinstance(content, str):
+                recent_messages.append({"role": role, "content": content})
+        tags = list(question_to_evaluate.get("tags_a_evaluar") or []) if question_to_evaluate else []
+        return {
+            "estado": {
+                "awaiting_score": awaiting_score,
+                "retry": retry,
+            },
+            "respuesta_usuario_actual": user_input,
+            "pregunta_respondida": self._question_payload(question_to_evaluate),
+            "proxima_pregunta": self._question_payload(next_question),
+            "tags_a_evaluar": tags,
+            "mensajes_previos": recent_messages,
+        }
 
-        question_text = question.get("pregunta", "")
-        tags_clause = ", ".join(tags)
-        prompt = (
-            f"La pregunta fue: '{question_text}'. La respuesta del usuario es: '{user_answer}'. "
-            f"Tu unica tarea es evaluar esta respuesta y puntuar de 1 a 10 que tan fuerte es la evidencia "
-            f"para cada una de las siguientes dimensiones: {tags_clause}. "
-            "Devuelve unicamente un objeto JSON con los puntajes, como {'tag': puntaje}."
+    def _invoke_llm(self, base_state: ConversationState, payload: Dict[str, Any]) -> Dict[str, Any]:
+        instructions = (
+            "Analiza el payload JSON que se muestra a continuacion. "
+            "Responde en tono cercano paraguayo y devuelve unicamente un JSON con los campos "
+            "`assistant_reply` y `scores`. Usa `proxima_pregunta` para formular la siguiente pregunta "
+            "cuando exista y, si `estado.retry` es verdadero, vuelve a pedir la misma informacion. "
+            "Para cada tag de `pregunta_respondida.tags_a_evaluar` asigna un puntaje entre 1 y 10, "
+            "usando valores bajos cuando falte evidencia. Si no hay pregunta para evaluar devuelve "
+            "un objeto vacio en `scores`."
         )
-
+        prompt = f"{instructions}\n\nPAYLOAD:\n{json.dumps(payload, ensure_ascii=False, indent=2)}"
         exec_state = {**base_state, "input_usuario": prompt}
         raw_response = self.execute_agent(exec_state)
-        return self._parse_scores(raw_response, tags)
+        return self._parse_llm_response(raw_response)
 
-    def _parse_scores(self, raw_response: str, expected_tags: List[str]) -> Dict[str, float]:
+    def _parse_llm_response(self, raw_response: str) -> Dict[str, Any]:
         if not raw_response:
             return {}
-
         candidate: Optional[Dict[str, Any]] = None
         try:
             candidate = json.loads(raw_response)
@@ -165,26 +305,58 @@ class EntrevistadorAgent(BaseAgent):
                 end = raw_response.rindex("}") + 1
                 candidate = json.loads(raw_response[start:end])
             except (ValueError, json.JSONDecodeError):
-                self.logger.warning("Could not parse scoring response: %s", raw_response)
+                self.logger.warning("Could not parse interviewer response: %s", raw_response)
                 return {}
-
         if not isinstance(candidate, dict):
             return {}
+        result: Dict[str, Any] = {}
+        assistant_reply = candidate.get("assistant_reply") or candidate.get("respuesta")
+        if isinstance(assistant_reply, str):
+            result["assistant_reply"] = assistant_reply.strip()
+        scores = candidate.get("scores")
+        if isinstance(scores, dict):
+            result["scores"] = scores
+        return result
 
+    def _filter_scores(
+        self,
+        scores_data: Any,
+        question: Optional[Dict[str, Any]],
+    ) -> Dict[str, float]:
+        if not question or not isinstance(scores_data, dict):
+            return {}
         filtered: Dict[str, float] = {}
-        for tag in expected_tags:
-            if tag not in candidate:
+        for tag in list(question.get("tags_a_evaluar") or []):
+            if tag not in scores_data:
                 continue
             try:
-                filtered[tag] = float(candidate[tag])
+                value = float(scores_data[tag])
             except (TypeError, ValueError):
-                self.logger.debug("Skipping non-numeric score for tag %s", tag)
+                continue
+            value = max(1.0, min(10.0, value))
+            filtered[str(tag)] = value
         return filtered
+
+    def _question_payload(self, question: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+        if not question:
+            return None
+        return {
+            "id": question.get("id"),
+            "pregunta": question.get("pregunta"),
+            "tags_a_evaluar": list(question.get("tags_a_evaluar") or []),
+        }
+
+    def _get_question(self, index: Optional[int]) -> Optional[Dict[str, Any]]:
+        if index is None:
+            return None
+        if index < 0 or index >= len(self.questions):
+            return None
+        return self.questions[index]
 
     def _append_to_memory(self, state: ConversationState, response: str) -> None:
         try:
             session_id = state.get("id_conversacion")
-            if not session_id:
+            if not session_id or not response:
                 return
             memory = get_memory_service()
             memory.append_and_get_window(
@@ -202,28 +374,11 @@ class EntrevistadorAgent(BaseAgent):
         except Exception:
             pass
 
-    
-
-    def _compose_followup_message(
-        self,
-        state: ConversationState,
-        next_question: Dict[str, Any],
-        last_user_answer: str,
-    ) -> str:
-        question_text = next_question.get("pregunta", "")
-        prompt = (
-            "Reconoce la respuesta del usuario a la pregunta anterior y conecta con la siguiente pregunta. "
-            "La respuesta del usuario fue: '{respuesta}'. Ahora formula la siguiente pregunta "
-            "de manera parafraseada y amistosa, manteniendo un solo interrogante y evitando repetirla textualmente. "
-            "Pregunta original: '{pregunta}'. Devuelve solo el mensaje final."
-        ).format(respuesta=last_user_answer, pregunta=question_text)
-
-        exec_state = {**state, "input_usuario": prompt}
-        try:
-            return self.execute_agent(exec_state)
-        except Exception:
-            return ""
-
+    def _build_completion_message(self) -> str:
+        return (
+            "Genial, con eso ya tengo toda la info que necesitaba. "
+            "Dame un momento y te cuento lo que veo para vos."
+        )
 
     def _build_summary_payload(
         self,
@@ -259,7 +414,6 @@ class EntrevistadorAgent(BaseAgent):
 
 
 entrevistador_agent = EntrevistadorAgent()
-
 
 
 def entrevistador_node(state: ConversationState) -> ConversationState:

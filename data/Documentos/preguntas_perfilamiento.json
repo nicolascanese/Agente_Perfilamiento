@@ -1,7 +1,7 @@
 [
     {
         "id": "Q01",
-        "pregunta": "Cuando te encontrás con un acertijo o un problema lógico complejo, ¿disfrutás pasás horas tratando de resolverlo?",
+        "pregunta": "Cuando te encontrás con un acertijo o un problema lógico complejo, ¿disfrutás pasár horas tratando de resolverlo?",
         "tags_a_evaluar": [
             "pensamiento_analitico",
             "resolucion_problemas"
@@ -9,7 +9,7 @@
     },
     {
         "id": "Q02",
-        "pregunta": "¿Sos de los que desarma un aparato viejo solo para cachar cómo funciona por dentro, o preferís que ya funcione?",
+        "pregunta": "¿Sos de los que desarma un aparato viejo solo para ver cómo funciona por dentro, o preferís que ya funcione?",
         "tags_a_evaluar": [
             "pensamiento_sistemico",
             "resolucion_problemas"
@@ -43,7 +43,7 @@
     },
     {
         "id": "Q06",
-        "pregunta": "¡Dale! Contame, ¿cuál es la última app o web que te sorprendió? ¿Qué tiene de especial su diseño o cómo soluciona un problema?",
+        "pregunta": "¡Dale! Contame, ¿cuál es la última app o web que te sorprendió? ¿Qué tiene de especial? ¿Su diseño o cómo soluciona un problema?",
         "tags_a_evaluar": [
             "creatividad_visual",
             "empatia_servicio",
