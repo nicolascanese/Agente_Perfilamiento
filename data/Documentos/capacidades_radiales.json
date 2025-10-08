@@ -1,0 +1,115 @@
+[
+    {
+        "dimension": "Análisis y Lógica",
+        "subdimensiones": [
+            {
+                "nombre": "resolucion_problemas",
+                "peso": 0.30
+            },
+            {
+                "nombre": "pensamiento_analitico",
+                "peso": 0.25
+            },
+            {
+                "nombre": "pensamiento_sistemico",
+                "peso": 0.20
+            },
+            {
+                "nombre": "pensamiento_preventivo_y_de_riesgos",
+                "peso": 0.15
+            },
+            {
+                "nombre": "habilidad_numerica_y_estadistica",
+                "peso": 0.10
+            }
+        ]
+    },
+    {
+        "dimension": "Creatividad",
+        "subdimensiones": [
+            {
+                "nombre": "creatividad_tecnica",
+                "peso": 0.35
+            },
+            {
+                "nombre": "capacidad_de_abstraccion",
+                "peso": 0.25
+            },
+            {
+                "nombre": "orientacion_al_usuario_ux",
+                "peso": 0.25
+            },
+            {
+                "nombre": "creatividad_visual",
+                "peso": 0.15
+            }
+        ]
+    },
+    {
+        "dimension": "Ejecución y organización",
+        "subdimensiones": [
+            {
+                "nombre": "atencion_al_detalle",
+                "peso": 0.30
+            },
+            {
+                "nombre": "metodico_estructurado",
+                "peso": 0.25
+            },
+            {
+                "nombre": "ejecucion_practica",
+                "peso": 0.25
+            },
+            {
+                "nombre": "compostura_bajo_presion",
+                "peso": 0.20
+            }
+        ]
+    },
+    {
+        "dimension": "Colaboración y comunicación",
+        "subdimensiones": [
+            {
+                "nombre": "trabajo_en_equipo",
+                "peso": 0.35
+            },
+            {
+                "nombre": "habilidad_comunicacion",
+                "peso": 0.30
+            },
+            {
+                "nombre": "empatia_servicio",
+                "peso": 0.20
+            },
+            {
+                "nombre": "liderazgo_gestion",
+                "peso": 0.15
+            }
+        ]
+    },
+    {
+        "dimension": "Adaptabilidad y Estrategia",
+        "subdimensiones": [
+            {
+                "nombre": "aprendizaje_continuo",
+                "peso": 0.20
+            },
+            {
+                "nombre": "adaptabilidad",
+                "peso": 0.30
+            },
+            {
+                "nombre": "orientacion_al_valor_e_impacto",
+                "peso": 0.20
+            },
+            {
+                "nombre": "vision_de_negocio",
+                "peso": 0.20
+            },
+            {
+                "nombre": "conciencia_de_tendencias_tecnologicas",
+                "peso": 0.10
+            }
+        ]
+    }
+]

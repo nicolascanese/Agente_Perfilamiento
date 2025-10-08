@@ -1,0 +1,224 @@
+{
+  "id_user": "nicolas",
+  "session_id": "0be4f123-1f77-4d59-883d-58215f5ed78d",
+  "created_at": "2025-10-02T17:51:06.403262",
+  "vector_usuario": {
+    "pensamiento_sistemico": 4.4,
+    "aprendizaje_continuo": 5.5,
+    "ejecucion_practica": 7.0,
+    "creatividad_visual": 5.25,
+    "orientacion_al_usuario_ux": 3.6666666666666665,
+    "creatividad_tecnica": 3.4,
+    "pensamiento_preventivo_y_de_riesgos": 3.5,
+    "vision_de_negocio": 3.6,
+    "capacidad_de_abstraccion": 2.6666666666666665,
+    "resolucion_problemas": 5.142857142857143,
+    "habilidad_comunicacion": 6.666666666666667,
+    "pensamiento_analitico": 2.5,
+    "habilidad_numerica_y_estadistica": 1.5,
+    "metodico_estructurado": 4.0,
+    "atencion_al_detalle": 5.666666666666667,
+    "conciencia_de_tendencias_tecnologicas": 8.0,
+    "adaptabilidad": 6.0,
+    "orientacion_al_valor_e_impacto": 4.75,
+    "compostura_bajo_presion": 4.333333333333333,
+    "empatia_servicio": 6.0,
+    "trabajo_en_equipo": 2.0,
+    "liderazgo_gestion": 2.3333333333333335
+  },
+  "top_carreras": [
+    {
+      "carrera": "Desarrollador Frontend",
+      "score": 94.20203715906328
+    },
+    {
+      "carrera": "Diseñador UI/UX",
+      "score": 93.45893687512488
+    },
+    {
+      "carrera": "Técnico de Soporte de TI",
+      "score": 92.16065846270091
+    }
+  ],
+  "puntuaciones": [
+    {
+      "question_id": "P01",
+      "scores": {
+        "pensamiento_sistemico": 8.0,
+        "aprendizaje_continuo": 7.0,
+        "ejecucion_practica": 6.0
+      }
+    },
+    {
+      "question_id": "P02",
+      "scores": {
+        "creatividad_visual": 3.0,
+        "orientacion_al_usuario_ux": 2.0,
+        "creatividad_tecnica": 4.0,
+        "pensamiento_sistemico": 6.0
+      }
+    },
+    {
+      "question_id": "P03",
+      "scores": {
+        "creatividad_visual": 7.0,
+        "pensamiento_sistemico": 3.0,
+        "pensamiento_preventivo_y_de_riesgos": 2.0,
+        "vision_de_negocio": 1.0,
+        "capacidad_de_abstraccion": 4.0
+      }
+    },
+    {
+      "question_id": "P04",
+      "scores": {
+        "creatividad_tecnica": 3.0,
+        "pensamiento_sistemico": 3.0,
+        "resolucion_problemas": 5.0,
+        "pensamiento_preventivo_y_de_riesgos": 2.0,
+        "capacidad_de_abstraccion": 2.0
+      }
+    },
+    {
+      "question_id": "P05",
+      "scores": {
+        "habilidad_comunicacion": 7.0,
+        "creatividad_visual": 9.0,
+        "pensamiento_analitico": 4.0,
+        "habilidad_numerica_y_estadistica": 2.0
+      }
+    },
+    {
+      "question_id": "P06",
+      "scores": {
+        "metodico_estructurado": 2.0,
+        "atencion_al_detalle": 3.0
+      }
+    },
+    {
+      "question_id": "P07",
+      "scores": {
+        "aprendizaje_continuo": 7.0,
+        "conciencia_de_tendencias_tecnologicas": 8.0
+      }
+    },
+    {
+      "question_id": "P08",
+      "scores": {
+        "ejecucion_practica": 8.0,
+        "metodico_estructurado": 2.0,
+        "adaptabilidad": 6.0,
+        "orientacion_al_valor_e_impacto": 5.0
+      }
+    },
+    {
+      "question_id": "P09",
+      "scores": {
+        "aprendizaje_continuo": 8.0,
+        "adaptabilidad": 7.0
+      }
+    },
+    {
+      "question_id": "P10",
+      "scores": {
+        "adaptabilidad": 8.0,
+        "aprendizaje_continuo": 7.0,
+        "compostura_bajo_presion": 3.0
+      }
+    },
+    {
+      "question_id": "P11",
+      "scores": {
+        "habilidad_comunicacion": 7.0,
+        "empatia_servicio": 6.0
+      }
+    },
+    {
+      "question_id": "P12",
+      "scores": {
+        "trabajo_en_equipo": 2.0,
+        "liderazgo_gestion": 2.0,
+        "atencion_al_detalle": 7.0
+      }
+    },
+    {
+      "question_id": "P13",
+      "scores": {
+        "empatia_servicio": 8.0,
+        "compostura_bajo_presion": 7.0,
+        "resolucion_problemas": 5.0,
+        "habilidad_comunicacion": 6.0
+      }
+    },
+    {
+      "question_id": "P14",
+      "scores": {
+        "creatividad_visual": 2.0,
+        "orientacion_al_usuario_ux": 2.0,
+        "pensamiento_sistemico": 2.0,
+        "capacidad_de_abstraccion": 2.0,
+        "pensamiento_preventivo_y_de_riesgos": 8.0,
+        "habilidad_numerica_y_estadistica": 1.0,
+        "pensamiento_analitico": 1.0
+      }
+    },
+    {
+      "question_id": "P15",
+      "scores": {
+        "atencion_al_detalle": 7.0,
+        "compostura_bajo_presion": 3.0,
+        "metodico_estructurado": 8.0,
+        "resolucion_problemas": 6.0
+      }
+    },
+    {
+      "question_id": "P16",
+      "scores": {
+        "adaptabilidad": 3.0,
+        "aprendizaje_continuo": 2.0,
+        "resolucion_problemas": 5.0,
+        "vision_de_negocio": 2.0,
+        "orientacion_al_valor_e_impacto": 3.0
+      }
+    },
+    {
+      "question_id": "P17",
+      "scores": {
+        "resolucion_problemas": 4.0,
+        "creatividad_tecnica": 3.0,
+        "vision_de_negocio": 5.0,
+        "orientacion_al_valor_e_impacto": 6.0,
+        "empatia_servicio": 4.0
+      }
+    },
+    {
+      "question_id": "P18",
+      "scores": {
+        "resolucion_problemas": 8.0,
+        "creatividad_tecnica": 3.0,
+        "liderazgo_gestion": 2.0,
+        "vision_de_negocio": 2.0,
+        "empatia_servicio": 4.0,
+        "orientacion_al_valor_e_impacto": 5.0
+      }
+    },
+    {
+      "question_id": "P19",
+      "scores": {
+        "resolucion_problemas": 3.0,
+        "empatia_servicio": 8.0,
+        "orientacion_al_usuario_ux": 7.0,
+        "pensamiento_preventivo_y_de_riesgos": 2.0
+      }
+    },
+    {
+      "question_id": "P20",
+      "scores": {
+        "liderazgo_gestion": 3.0,
+        "vision_de_negocio": 8.0,
+        "aprendizaje_continuo": 2.0,
+        "creatividad_tecnica": 4.0
+      }
+    }
+  ],
+  "interview_summary_path": "data\\interviews\\nicolas_0be4f123-1f77-4d59-883d-58215f5ed78d_20251002175059.json"
+}

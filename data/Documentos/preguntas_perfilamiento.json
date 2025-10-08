@@ -1,39 +1,141 @@
 [
     {
-        "id": "Q01",
-        "pregunta": "Cuando te encontrás con un acertijo o un problema lógico complejo, ¿disfrutás pasár horas tratando de resolverlo?",
-        "tags_a_evaluar": [
-            "pensamiento_analitico",
-            "resolucion_problemas"
-        ]
-    },
-    {
-        "id": "Q02",
-        "pregunta": "¿Sos de los que desarma un aparato viejo solo para ver cómo funciona por dentro, o preferís que ya funcione?",
+        "id": "P01",
+        "pregunta": "¿Sos de los que: \nA) desarma un aparato viejo solo para ver cómo funciona por dentro, o \nB) preferís que simplemente funcione?",
         "tags_a_evaluar": [
             "pensamiento_sistemico",
-            "resolucion_problemas"
+            "aprendizaje_continuo",
+            "ejecucion_practica"
         ]
     },
     {
-        "id": "Q03",
-        "pregunta": "Si te toca explicar algo que te apasiona a un amigo, ¿qué tan fácil o difícil es que te entiendan?",
+        "id": "P02",
+        "pregunta": "Cuando probás una aplicación o un juego nuevo, ¿en qué te fijás más? A) ¿En cómo se ve y lo fácil que es de usar, B) o en entender la lógica de cómo funciona por detrás?",
         "tags_a_evaluar": [
+            "creatividad_visual",
+            "orientacion_al_usuario_ux",
+            "creatividad_tecnica",
+            "pensamiento_sistemico"
+        ]
+    },
+    {
+        "id": "P03",
+        "pregunta": "Pensá en internet como si fuera una gran ciudad. ¿Qué te daría más curiosidad explorar y por qué?\n\nA) El diseño de los edificios y las publicidades (las páginas web).\nB) El sistema subterráneo de cables y electricidad que conecta todo.\nC) El sistema de seguridad que protege la ciudad de los peligros.\nD) El plan de urbanismo que decide cómo crece la ciudad.",
+        "tags_a_evaluar": [
+            "creatividad_visual",
+            "pensamiento_sistemico",
+            "pensamiento_preventivo_y_de_riesgos",
+            "vision_de_negocio",
+            "capacidad_de_abstraccion"
+        ]
+    },
+    {
+        "id": "P04",
+        "pregunta": "Imaginá que tenés dos opciones: 1) Diseñar y construir un auto futurista desde cero. 2) Agarrar un auto clásico y 'tunearlo' para que sea el más rápido y seguro de todos. ¿Qué desafío te divierte más?",
+        "tags_a_evaluar": [
+            "creatividad_tecnica",
+            "pensamiento_sistemico",
+            "resolucion_problemas",
+            "pensamiento_preventivo_y_de_riesgos",
+            "capacidad_de_abstraccion"
+        ]
+    },
+    {
+        "id": "P05",
+        "pregunta": "Cuando tenés que convencer o explicar una idea, ¿tu herramienta más fuerte son : A) los números y la lógica, o B) las historias o C) las imágenes atractivas?",
+        "tags_a_evaluar": [
+            "habilidad_comunicacion",
+            "creatividad_visual",
+            "pensamiento_analitico",
+            "habilidad_numerica_y_estadistica"
+        ]
+    },
+    {
+        "id": "P06",
+        "pregunta": "Contame un poco sobre cómo organizás tu trabajo o tus estudios en el día a día. ¿Sos de: A) usar listas y planes detallados, o más bien B) improvisás sobre la marcha?",
+        "tags_a_evaluar": [
+            "metodico_estructurado",
+            "atencion_al_detalle"
+        ]
+    },
+    {
+        "id": "P07",
+        "pregunta": "Fuera de tus obligaciones, ¿sobre qué temas te gusta aprender por tu cuenta? Contame algo nuevo que hayas aprendido recientemente solo por curiosidad.",
+        "tags_a_evaluar": [
+            "aprendizaje_continuo",
+            "conciencia_de_tendencias_tecnologicas"
+        ]
+    },
+    {
+        "id": "P08",
+        "pregunta": "Si tenés un tiempo limitado para un proyecto, ¿dónde ponés más energía: A) en planificar todo perfectamente antes de empezar, o B) en empezar a construir rápido para tener algo tangible, aunque después tengas que corregir?",
+        "tags_a_evaluar": [
+            "ejecucion_practica",
+            "metodico_estructurado",
+            "adaptabilidad",
+            "orientacion_al_valor_e_impacto"
+        ]
+    },
+    {
+        "id": "P09",
+        "pregunta": "¿Qué tan cómodo te sentís con la idea de que en este mundo tech el aprendizaje es continuo y vas a tener que dedicar tiempo extra constantemente a estudiar o certificarte?",
+        "tags_a_evaluar": [
+            "aprendizaje_continuo",
+            "adaptabilidad"
+        ]
+    },
+    {
+        "id": "P10",
+        "pregunta": "Si pudieras elegir, ¿preferirías un trabajo que es muy A) estable y predecible, o B) uno donde tenés que aprender tecnologías completamente nuevas, a veces con plazos ajustados?",
+        "tags_a_evaluar": [
+            "adaptabilidad",
+            "aprendizaje_continuo",
+            "compostura_bajo_presion"
+        ]
+    },
+    {
+        "id": "P11",
+        "pregunta": "Si te toca explicar algo que te apasiona a un amigo, ¿cómo te asegurás de que te entienda, especialmente si no sabe nada del tema?",
+        "tags_a_evaluar": [
+            "habilidad_comunicacion",
+            "empatia_servicio"
+        ]
+    },
+    {
+        "id": "P12",
+        "pregunta": "En proyectos grupales, ¿te sentís más cómodo A) organizando y repartiendo tareas, o B) concentrándote solo en tu parte técnica para que quede impecable?",
+        "tags_a_evaluar": [
+            "trabajo_en_equipo",
+            "liderazgo_gestion",
+            "atencion_al_detalle"
+        ]
+    },
+    {
+        "id": "P13",
+        "pregunta": "Imaginate que tu mamá viene muy frustrada con un problema en su computadora. ¿Cuál es tu reacción inicial? A) ¿Te enfocás en la solución técnica o B) en calmarla y guiarla con paciencia?",
+        "tags_a_evaluar": [
+            "empatia_servicio",
+            "compostura_bajo_presion",
+            "resolucion_problemas",
             "habilidad_comunicacion"
         ]
     },
     {
-        "id": "Q04",
-        "pregunta": "¿Te fascina entender la arquitectura invisible de, por ejemplo, Internet o cómo funcionan los servidores en la nube, o te parece muy aburrido?",
+        "id": "P14",
+        "pregunta": "Imagina que arrancan a crear una aplicación desde cero con amigos. Te presento algunas de las tareas clave. ¿Cuál de estas te entusiasmaría más y por qué?\n\nA) Diseñar cómo se va a ver y que sea súper fácil de usar.\nB) Construir la 'mente' de la app para que funcione rápido y seguro.\nC) Crear las defensas para protegerla de ataques.\nD) Analizar los datos de los usuarios para mejorarla.",
         "tags_a_evaluar": [
+            "creatividad_visual",
+            "orientacion_al_usuario_ux",
             "pensamiento_sistemico",
-            "gestion_cloud_infra",
-            "conocimiento_redes"
+            "capacidad_de_abstraccion",
+            "pensamiento_preventivo_y_de_riesgos",
+            "habilidad_numerica_y_estadistica",
+            "pensamiento_analitico"
         ]
     },
     {
-        "id": "Q05",
-        "pregunta": "Cuando no te sale algo a la primera ¿Dejás de intentar o te ponés metódico para encontrar ese pequeño error que otros pasan por alto? Contame un ejemplo.",
+        "id": "P15",
+        "pregunta": "Cuando no te sale algo a la primera, ¿dejás de intentar o te ponés metódico para encontrar ese pequeño error que otros pasan por alto? Contame un ejemplo.",
         "tags_a_evaluar": [
             "atencion_al_detalle",
             "compostura_bajo_presion",
@@ -42,141 +144,57 @@
         ]
     },
     {
-        "id": "Q06",
-        "pregunta": "¡Dale! Contame, ¿cuál es la última app o web que te sorprendió? ¿Qué tiene de especial? ¿Su diseño o cómo soluciona un problema?",
-        "tags_a_evaluar": [
-            "creatividad_visual",
-            "empatia_servicio",
-            "pensamiento_analitico"
-        ]
-    },
-    {
-        "id": "Q07",
-        "pregunta": "Si te dieran un recurso para resolver un problema cotidiano en Paraguay (tráfico, salud, educación) con tecnología, ¿qué solución le propondrías a la gente?",
-        "tags_a_evaluar": [
-            "altruismo",
-            "resolucion_problemas",
-            "creatividad_tecnica",
-            "vision_de_negocio"
-        ]
-    },
-    {
-        "id": "Q08",
-        "pregunta": "En lo digital, ¿te atrae más cómo se ve algo o entender cómo funciona por dentro?",
-        "tags_a_evaluar": [
-            "creatividad_visual",
-            "creatividad_tecnica",
-            "pensamiento_sistemico"
-        ]
-    },
-    {
-        "id": "Q09",
-        "pregunta": "Si jugás, ¿sos de los que solo juegan, o de los que piensan: 'Yo podría diseñar un nivel mejor' o 'Esta mecánica de juego es genial'?",
-        "tags_a_evaluar": [
-            "creatividad_visual",
-            "resolucion_problemas",
-            "pensamiento_sistemico"
-        ]
-    },
-    {
-        "id": "Q10",
-        "pregunta": "Cuando ves contenido en línea, ¿qué te genera más curiosidad: videos sobre ciberataques, tutoriales de programación, o noticias sobre IA y el futuro?",
-        "tags_a_evaluar": [
-            "mentalidad_ciberseguridad",
-            "habilidad_programacion",
-            "aprendizaje_continuo"
-        ]
-    },
-    {
-        "id": "Q11",
-        "pregunta": "En proyectos grupales, ¿te sentís más cómodo organizando y repartiendo tareas, o concentrándote solo en tu parte técnica para que quede purete?",
-        "tags_a_evaluar": [
-            "trabajo_en_equipo",
-            "liderazgo_gestion"
-        ]
-    },
-    {
-        "id": "Q12",
-        "pregunta": "Imaginate que tu mamá viene muy frustrada con un problema en su computadora. ¿Priorizaste arreglar el problema o te enfocaste en calmarla y explicarle el proceso con paciencia?",
-        "tags_a_evaluar": [
-            "empatia_servicio",
-            "compostura_bajo_presion",
-            "resolucion_problemas",
-            "habilidad_comunicacion"
-        ]
-    },
-    {
-        "id": "Q13",
-        "pregunta": "Imaginá que tenés dos opciones: 1) Diseñar y construir un auto futurista desde cero. 2) Agarrar un auto clásico y 'tunearlo' para que sea el más rápido y seguro de todos. ¿Qué desafío te divierte más?",
-        "tags_a_evaluar": [
-            "creatividad_tecnica",
-            "pensamiento_sistemico",
-            "mentalidad_ciberseguridad"
-        ]
-    },
-    {
-        "id": "Q14",
-        "pregunta": "Si pudieras elegir, ¿preferirías trabajar en un proyecto que es muy estable y predecible, o en uno donde tenés que aprender tecnologías completamente nuevas con plazos ajustados?",
+        "id": "P16",
+        "pregunta": "Estás desarrollando un proyecto y, a mitad de camino, descubrís una nueva tecnología que podría hacerlo diez veces mejor, pero implicaría cambiar gran parte del plan. ¿Qué te genera esa situación? ¿Cómo procederías?",
         "tags_a_evaluar": [
             "adaptabilidad",
             "aprendizaje_continuo",
-            "metodico_estructurado"
-        ]
-    },
-    {
-        "id": "Q15",
-        "pregunta": "Cuando tenés que convencer o explicar una idea, ¿tu herramienta más fuerte son los números y la lógica, o las historias y las imágenes atractivas?",
-        "tags_a_evaluar": [
-            "habilidad_comunicacion",
-            "creatividad_visual",
-            "pensamiento_analitico"
-        ]
-    },
-    {
-        "id": "Q16",
-        "pregunta": "Si pudieras tener un 'superpoder' en tu futuro trabajo, ¿cuál elegirías? ¿El poder de resolver cualquier problema complejo vos solo, tener una estabilidad económica increíble, o ver que tu trabajo ayuda directamente a la gente de tu comunidad?",
-        "tags_a_evaluar": [
             "resolucion_problemas",
             "vision_de_negocio",
-            "altruismo"
+            "orientacion_al_valor_e_impacto"
         ]
     },
     {
-        "id": "Q17",
-        "pregunta": "Pensá en internet como una gran ciudad. ¿Qué te da más curiosidad? A) Diseñar las fachadas (webs), B) entender el sistema de calles y electricidad, C) planificar la seguridad, D) Planificar el proyecto como un todo.",
+        "id": "P17",
+        "pregunta": "Si el dinero no importase y tuvieras que resolver un problema cotidiano en Paraguay con tecnología, ¿qué solución propondrías?",
         "tags_a_evaluar": [
-            "creatividad_visual",
-            "pensamiento_sistemico",
-            "conocimiento_redes",
-            "mentalidad_ciberseguridad",
-            "liderazgo_gestion",
-            "vision_de_negocio"
+            "resolucion_problemas",
+            "creatividad_tecnica",
+            "vision_de_negocio",
+            "orientacion_al_valor_e_impacto",
+            "empatia_servicio"
         ]
     },
     {
-        "id": "Q18",
-        "pregunta": "¿Cuál es tu meta profesional en 5 años? ¿Te ves liderando un equipo, siendo el experto técnico más profundo, o emprendiendo y creando tu propia startup?",
+        "id": "P18",
+        "pregunta": "Imaginate en el futuro, ya trabajando en tecnología. ¿Qué te haría sentir más orgulloso? A) ¿Ser el experto técnico al que todos consultan, B) liderar un equipo que lanzó un producto exitoso, o C) ver que tu trabajo ayuda directamente a la gente?",
+        "tags_a_evaluar": [
+            "resolucion_problemas",
+            "creatividad_tecnica",
+            "liderazgo_gestion",
+            "vision_de_negocio",
+            "empatia_servicio",
+            "orientacion_al_valor_e_impacto"
+        ]
+    },
+    {
+        "id": "P19",
+        "pregunta": "Si pudieras tener un 'superpoder' en tu futuro trabajo, ¿cuál elegirías y por qué? A) El poder de resolver cualquier problema complejo, B) el de conectar y entender a cualquier cliente, C) o el de anticipar los riesgos futuros.",
+        "tags_a_evaluar": [
+            "resolucion_problemas",
+            "empatia_servicio",
+            "orientacion_al_usuario_ux",
+            "pensamiento_preventivo_y_de_riesgos"
+        ]
+    },
+    {
+        "id": "P20",
+        "pregunta": "¿Cuál es tu meta profesional en 5 años? A) ¿Te ves liderando un equipo, B) siendo el experto técnico más profundo en un área, o C) emprendiendo y creando tu propia startup?",
         "tags_a_evaluar": [
             "liderazgo_gestion",
             "vision_de_negocio",
-            "aprendizaje_continuo"
-        ]
-    },
-    {
-        "id": "Q19",
-        "pregunta": "Imaginate en el futuro, ya trabajando en tecnología. ¿Qué te haría sentir más orgulloso? ¿Ser la persona a la que todos consultan por un tema técnico muy difícil, liderar un equipo que lanzó un producto exitoso, o crear una solución que mejoró la vida de tu barrio?",
-        "tags_a_evaluar": [
-            "resolucion_problemas",
-            "liderazgo_gestion",
-            "altruismo"
-        ]
-    },
-    {
-        "id": "Q20",
-        "pregunta": "¿Qué tan cómodo te sentís con la idea de que en este mundo tech el aprendizaje es continuo y vas a tener que dedicar tiempo extra constantemente a certificarte o estudiar?",
-        "tags_a_evaluar": [
             "aprendizaje_continuo",
-            "adaptabilidad"
+            "creatividad_tecnica"
         ]
     }
 ]

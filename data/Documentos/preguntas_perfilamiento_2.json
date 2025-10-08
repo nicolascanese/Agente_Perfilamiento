@@ -1,0 +1,428 @@
+{
+    "seleccion_multiple": [
+        {
+            "id": "P01",
+            "pregunta": "¿Sos de los que: \nA) desarma un aparato viejo solo para ver cómo funciona por dentro, o \nB) preferís que simplemente funcione?",
+            "respuestas": [
+                {
+                    "opcion": "A",
+                    "vector": {
+                        "pensamiento_sistemico": 8,
+                        "aprendizaje_continuo": 7,
+                        "ejecucion_practica": 8
+                    }
+                },
+                {
+                    "opcion": "B",
+                    "vector": {
+                        "pensamiento_sistemico": 3,
+                        "aprendizaje_continuo": 4,
+                        "ejecucion_practica": 3
+                    }
+                }
+            ]
+        },
+        {
+            "id": "P02",
+            "pregunta": "Cuando probás una aplicación o un juego nuevo, ¿en qué te fijás más? \nA) ¿En cómo se ve y lo fácil que es de usar, o \nB) en entender la lógica de cómo funciona por detrás?",
+            "respuestas": [
+                {
+                    "opcion": "A",
+                    "vector": {
+                        "creatividad_visual": 9,
+                        "orientacion_al_usuario_ux": 8,
+                        "creatividad_tecnica": 3,
+                        "pensamiento_sistemico": 4
+                    }
+                },
+                {
+                    "opcion": "B",
+                    "vector": {
+                        "creatividad_visual": 2,
+                        "orientacion_al_usuario_ux": 4,
+                        "creatividad_tecnica": 8,
+                        "pensamiento_sistemico": 9
+                    }
+                }
+            ]
+        },
+        {
+            "id": "P03",
+            "pregunta": "Pensá en internet como si fuera una gran ciudad. ¿Qué te daría más curiosidad explorar?\n\nA) El diseño de los edificios y las publicidades (las páginas web).\nB) El sistema subterráneo de cables y electricidad que conecta todo.\nC) El sistema de seguridad que protege la ciudad de los peligros.\nD) El plan de urbanismo que decide cómo crece la ciudad.",
+            "respuestas": [
+                {
+                    "opcion": "A",
+                    "vector": {
+                        "creatividad_visual": 9,
+                        "orientacion_al_usuario_ux": 7
+                    }
+                },
+                {
+                    "opcion": "B",
+                    "vector": {
+                        "pensamiento_sistemico": 9,
+                        "ejecucion_practica": 7
+                    }
+                },
+                {
+                    "opcion": "C",
+                    "vector": {
+                        "pensamiento_preventivo_y_de_riesgos": 10,
+                        "atencion_al_detalle": 8
+                    }
+                },
+                {
+                    "opcion": "D",
+                    "vector": {
+                        "vision_de_negocio": 9,
+                        "capacidad_de_abstraccion": 8,
+                        "liderazgo_gestion": 7
+                    }
+                }
+            ]
+        },
+        {
+            "id": "P04",
+            "pregunta": "Imaginá que tenés dos opciones: \nA) Diseñar y construir un auto futurista desde cero. \nB) Agarrar un auto clásico y 'tunearlo' para que sea el más rápido y seguro de todos. \n¿Qué desafío te divierte más?",
+            "respuestas": [
+                {
+                    "opcion": "A",
+                    "vector": {
+                        "creatividad_tecnica": 9,
+                        "capacidad_de_abstraccion": 9,
+                        "pensamiento_sistemico": 7
+                    }
+                },
+                {
+                    "opcion": "B",
+                    "vector": {
+                        "resolucion_problemas": 9,
+                        "ejecucion_practica": 8,
+                        "pensamiento_preventivo_y_de_riesgos": 7
+                    }
+                }
+            ]
+        },
+        {
+            "id": "P06",
+            "pregunta": "Contame un poco sobre cómo organizás tu trabajo o tus estudios en el día a día. ¿Sos de: \nA) usar listas y planes detallados, o más bien \nB) improvisás sobre la marcha?",
+            "respuestas": [
+                {
+                    "opcion": "A",
+                    "vector": {
+                        "metodico_estructurado": 9,
+                        "atencion_al_detalle": 7,
+                        "adaptabilidad": 3
+                    }
+                },
+                {
+                    "opcion": "B",
+                    "vector": {
+                        "metodico_estructurado": 3,
+                        "atencion_al_detalle": 4,
+                        "adaptabilidad": 8
+                    }
+                }
+            ]
+        },
+        {
+            "id": "P08",
+            "pregunta": "Si tenés un tiempo limitado para un proyecto, ¿dónde ponés más energía: \nA) en planificar todo perfectamente antes de empezar, o \nB) en empezar a construir rápido para tener algo tangible, aunque después tengas que corregir?",
+            "respuestas": [
+                {
+                    "opcion": "A",
+                    "vector": {
+                        "metodico_estructurado": 9,
+                        "pensamiento_preventivo_y_de_riesgos": 7,
+                        "ejecucion_practica": 3
+                    }
+                },
+                {
+                    "opcion": "B",
+                    "vector": {
+                        "ejecucion_practica": 9,
+                        "adaptabilidad": 8,
+                        "orientacion_al_valor_e_impacto": 7,
+                        "metodico_estructurado": 4
+                    }
+                }
+            ]
+        },
+        {
+            "id": "P10",
+            "pregunta": "Si pudieras elegir, ¿preferirías un trabajo que es muy \nA) estable y predecible, o \nB) uno donde tenés que aprender tecnologías completamente nuevas, a veces con plazos ajustados?",
+            "respuestas": [
+                {
+                    "opcion": "A",
+                    "vector": {
+                        "adaptabilidad": 3,
+                        "aprendizaje_continuo": 4,
+                        "compostura_bajo_presion": 5
+                    }
+                },
+                {
+                    "opcion": "B",
+                    "vector": {
+                        "adaptabilidad": 9,
+                        "aprendizaje_continuo": 9,
+                        "compostura_bajo_presion": 7
+                    }
+                }
+            ]
+        },
+        {
+            "id": "P12",
+            "pregunta": "En proyectos grupales, ¿te sentís más cómodo \nA) organizando y repartiendo tareas, o \nB) concentrándote solo en tu parte técnica para que quede impecable?",
+            "respuestas": [
+                {
+                    "opcion": "A",
+                    "vector": {
+                        "liderazgo_gestion": 9,
+                        "trabajo_en_equipo": 8,
+                        "habilidad_comunicacion": 7
+                    }
+                },
+                {
+                    "opcion": "B",
+                    "vector": {
+                        "atencion_al_detalle": 9,
+                        "creatividad_tecnica": 7,
+                        "trabajo_en_equipo": 5
+                    }
+                }
+            ]
+        },
+        {
+            "id": "P13",
+            "pregunta": "Imaginate que tu mamá viene muy frustrada con un problema en su computadora. ¿Cuál es tu reacción inicial? \nA) ¿Te enfocás en la solución técnica o \nB) en calmarla y guiarla con paciencia?",
+            "respuestas": [
+                {
+                    "opcion": "A",
+                    "vector": {
+                        "resolucion_problemas": 9,
+                        "ejecucion_practica": 7,
+                        "empatia_servicio": 3,
+                        "compostura_bajo_presion": 5
+                    }
+                },
+                {
+                    "opcion": "B",
+                    "vector": {
+                        "empatia_servicio": 10,
+                        "habilidad_comunicacion": 8,
+                        "compostura_bajo_presion": 8,
+                        "resolucion_problemas": 6
+                    }
+                }
+            ]
+        },
+        {
+            "id": "P14",
+            "pregunta": "Imagina que arrancan a crear una aplicación desde cero con amigos y te dan a elegir la tarea principal. ¿Qué parte del proceso te entusiasmaría más?\n\nA) Diseñar las pantallas y asegurar que la experiencia del usuario sea increíble.\nB) Construir la 'mente' de la app: la base de datos, los servidores y toda la lógica interna.\nC) Pensar en todas las posibles fallas de seguridad y crear las defensas para proteger la app y a sus usuarios.\nD) Analizar los datos y el feedback de los primeros usuarios para descubrir qué funciona y qué no, y proponer mejoras.\nE) Organizar al equipo, definir las tareas y asegurar que todos trabajen juntos para cumplir el objetivo.",
+            "respuestas": [
+                {
+                    "opcion": "A",
+                    "vector": {
+                        "orientacion_al_usuario_ux": 10,
+                        "creatividad_visual": 9,
+                        "empatia_servicio": 7,
+                        "pensamiento_sistemico": 4
+                    }
+                },
+                {
+                    "opcion": "B",
+                    "vector": {
+                        "pensamiento_sistemico": 10,
+                        "capacidad_de_abstraccion": 9,
+                        "creatividad_tecnica": 8,
+                        "orientacion_al_usuario_ux": 2
+                    }
+                },
+                {
+                    "opcion": "C",
+                    "vector": {
+                        "pensamiento_preventivo_y_de_riesgos": 10,
+                        "atencion_al_detalle": 9,
+                        "pensamiento_sistemico": 7
+                    }
+                },
+                {
+                    "opcion": "D",
+                    "vector": {
+                        "habilidad_numerica_y_estadistica": 10,
+                        "pensamiento_analitico": 9,
+                        "orientacion_al_valor_e_impacto": 8,
+                        "vision_de_negocio": 7
+                    }
+                },
+                {
+                    "opcion": "E",
+                    "vector": {
+                        "liderazgo_gestion": 10,
+                        "trabajo_en_equipo": 9,
+                        "habilidad_comunicacion": 8,
+                        "vision_de_negocio": 7
+                    }
+                }
+            ]
+        },
+        {
+            "id": "P18",
+            "pregunta": "Imaginate en el futuro, ya trabajando en tecnología. ¿Qué te haría sentir más orgulloso? \nA) Ser el experto técnico al que todos consultan, \nB) liderar un equipo que lanzó un producto exitoso, o \nC) ver que tu trabajo ayuda directamente a la gente.",
+            "respuestas": [
+                {
+                    "opcion": "A",
+                    "vector": {
+                        "resolucion_problemas": 9,
+                        "creatividad_tecnica": 8,
+                        "aprendizaje_continuo": 8
+                    }
+                },
+                {
+                    "opcion": "B",
+                    "vector": {
+                        "liderazgo_gestion": 9,
+                        "vision_de_negocio": 8,
+                        "trabajo_en_equipo": 7
+                    }
+                },
+                {
+                    "opcion": "C",
+                    "vector": {
+                        "empatia_servicio": 9,
+                        "orientacion_al_valor_e_impacto": 9,
+                        "orientacion_al_usuario_ux": 7
+                    }
+                }
+            ]
+        },
+        {
+            "id": "P19",
+            "pregunta": "Si pudieras tener un 'superpoder' en tu futuro trabajo, ¿cuál elegirías? \nA) El poder de resolver cualquier problema complejo, \nB) el de conectar y entender a cualquier cliente, o \nC) el de anticipar los riesgos futuros.",
+            "respuestas": [
+                {
+                    "opcion": "A",
+                    "vector": {
+                        "resolucion_problemas": 10,
+                        "pensamiento_analitico": 8
+                    }
+                },
+                {
+                    "opcion": "B",
+                    "vector": {
+                        "empatia_servicio": 10,
+                        "orientacion_al_usuario_ux": 9,
+                        "habilidad_comunicacion": 8
+                    }
+                },
+                {
+                    "opcion": "C",
+                    "vector": {
+                        "pensamiento_preventivo_y_de_riesgos": 10,
+                        "pensamiento_sistemico": 8
+                    }
+                }
+            ]
+        },
+        {
+            "id": "P20",
+            "pregunta": "¿Cuál es tu meta profesional en 5 años? \nA) ¿Te ves liderando un equipo, \nB) siendo el experto técnico más profundo en un área, o \nC) emprendiendo y creando tu propia startup?",
+            "respuestas": [
+                {
+                    "opcion": "A",
+                    "vector": {
+                        "liderazgo_gestion": 9,
+                        "trabajo_en_equipo": 8
+                    }
+                },
+                {
+                    "opcion": "B",
+                    "vector": {
+                        "aprendizaje_continuo": 9,
+                        "creatividad_tecnica": 8,
+                        "atencion_al_detalle": 7
+                    }
+                },
+                {
+                    "opcion": "C",
+                    "vector": {
+                        "vision_de_negocio": 9,
+                        "orientacion_al_valor_e_impacto": 8,
+                        "adaptabilidad": 7
+                    }
+                }
+            ]
+        }
+    ],
+    "abiertas": [
+        {
+            "id": "P05",
+            "pregunta": "Cuando tenés que convencer o explicar una idea, ¿qué herramientas usás normalmente? ¿Te apoyás más en números, en historias, en imágenes, o en algo más? Contame un ejemplo",
+            "tags_a_evaluar": [
+                "habilidad_comunicacion",
+                "creatividad_visual",
+                "pensamiento_analitico",
+                "habilidad_numerica_y_estadistica",
+                "empatia_servicio"
+            ]
+        },
+        {
+            "id": "P07",
+            "pregunta": "Fuera de tus obligaciones, ¿sobre qué temas te gusta aprender por tu cuenta? Contame algo nuevo que hayas aprendido recientemente solo por curiosidad.",
+            "tags_a_evaluar": [
+                "aprendizaje_continuo",
+                "conciencia_de_tendencias_tecnologicas"
+            ]
+        },
+        {
+            "id": "P09",
+            "pregunta": "Contame cómo te sentís con la idea de que en este mundo tech el aprendizaje nunca termina. ¿Esa idea te motiva o te genera un poco de estrés?",
+            "tags_a_evaluar": [
+                "aprendizaje_continuo",
+                "adaptabilidad",
+                "compostura_bajo_presion"
+            ]
+        },
+        {
+            "id": "P11",
+            "pregunta": "Si te toca explicar algo que te apasiona a un amigo, ¿cómo te asegurás de que te entienda, especialmente si no sabe nada del tema? Dame un ejemplo.",
+            "tags_a_evaluar": [
+                "habilidad_comunicacion",
+                "empatia_servicio",
+                "capacidad_de_abstraccion"
+            ]
+        },
+        {
+            "id": "P15",
+            "pregunta": "Cuando no te sale algo a la primera, ¿dejás de intentar o te ponés metódico para encontrar ese pequeño error que otros pasan por alto? Contame un ejemplo.",
+            "tags_a_evaluar": [
+                "atencion_al_detalle",
+                "compostura_bajo_presion",
+                "metodico_estructurado",
+                "resolucion_problemas"
+            ]
+        },
+        {
+            "id": "P16",
+            "pregunta": "Estás desarrollando un proyecto y, a mitad de camino, descubrís una nueva tecnología que podría hacerlo diez veces mejor, pero implicaría cambiar gran parte del plan. ¿Qué te genera esa situación y cómo procederías?",
+            "tags_a_evaluar": [
+                "adaptabilidad",
+                "aprendizaje_continuo",
+                "resolucion_problemas",
+                "vision_de_negocio",
+                "orientacion_al_valor_e_impacto"
+            ]
+        },
+        {
+            "id": "P17",
+            "pregunta": "Si el dinero no importase y tuvieras que resolver un problema cotidiano en Paraguay con tecnología, ¿qué solución propondrías?",
+            "tags_a_evaluar": [
+                "resolucion_problemas",
+                "creatividad_tecnica",
+                "vision_de_negocio",
+                "orientacion_al_valor_e_impacto",
+                "empatia_servicio"
+            ]
+        }
+    ]
+}

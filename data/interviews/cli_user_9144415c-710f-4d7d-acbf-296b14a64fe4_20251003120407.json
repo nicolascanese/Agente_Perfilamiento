@@ -1,0 +1,407 @@
+{
+  "id_user": "cli_user",
+  "session_id": "9144415c-710f-4d7d-acbf-296b14a64fe4",
+  "created_at": "2025-10-03T12:04:07.047802",
+  "total_questions": 20,
+  "answered_questions": 20,
+  "conversation_history": [
+    {
+      "question_id": "P01",
+      "question": "¿Sos de los que: A) desarma un aparato viejo solo para ver cómo funciona por dentro, o B) preferís que simplemente funcione?",
+      "user_answer": "creo que la A",
+      "scores": {
+        "pensamiento_sistemico": 8.0,
+        "aprendizaje_continuo": 3.0,
+        "ejecucion_practica": 2.0
+      }
+    },
+    {
+      "question_id": "P02",
+      "question": "Cuando probás una aplicación o un juego nuevo, ¿en qué te fijás más? A) ¿En cómo se ve y lo fácil que es de usar, B) o en entender la lógica de cómo funciona por detrás?",
+      "user_answer": "me gusta mas la lógica",
+      "scores": {
+        "creatividad_visual": 3.0,
+        "orientacion_al_usuario_ux": 2.0,
+        "creatividad_tecnica": 7.0,
+        "pensamiento_sistemico": 8.0
+      }
+    },
+    {
+      "question_id": "P03",
+      "question": "Pensá en internet como si fuera una gran ciudad. ¿Qué te daría más curiosidad explorar y por qué?\n\nA) El diseño de los edificios y las publicidades (las páginas web).\nB) El sistema subterráneo de cables y electricidad que conecta todo.\nC) El sistema de seguridad que protege la ciudad de los peligros.\nD) El plan de urbanismo que decide cómo crece la ciudad.",
+      "user_answer": "el b",
+      "scores": {
+        "creatividad_visual": 2.0,
+        "pensamiento_sistemico": 8.0,
+        "pensamiento_preventivo_y_de_riesgos": 3.0,
+        "vision_de_negocio": 1.0,
+        "capacidad_de_abstraccion": 4.0
+      }
+    },
+    {
+      "question_id": "P04",
+      "question": "Imaginá que tenés dos opciones: 1) Diseñar y construir un auto futurista desde cero. 2) Agarrar un auto clásico y 'tunearlo' para que sea el más rápido y seguro de todos. ¿Qué desafío te divierte más?",
+      "user_answer": "me gusta la idea de diseñar algo futurista",
+      "scores": {
+        "creatividad_tecnica": 8.0,
+        "pensamiento_sistemico": 5.0,
+        "resolucion_problemas": 6.0,
+        "pensamiento_preventivo_y_de_riesgos": 4.0,
+        "capacidad_de_abstraccion": 7.0
+      }
+    },
+    {
+      "question_id": "P05",
+      "question": "Cuando tenés que convencer o explicar una idea, ¿tu herramienta más fuerte son : A) los números y la lógica, o B) las historias o C) las imágenes atractivas?",
+      "user_answer": "la A",
+      "scores": {
+        "habilidad_comunicacion": 8.0,
+        "creatividad_visual": 1.0,
+        "pensamiento_analitico": 9.0,
+        "habilidad_numerica_y_estadistica": 8.0
+      }
+    },
+    {
+      "question_id": "P06",
+      "question": "Contame un poco sobre cómo organizás tu trabajo o tus estudios en el día a día. ¿Sos de: A) usar listas y planes detallados, o más bien B) improvisás sobre la marcha?",
+      "user_answer": "b",
+      "scores": {
+        "metodico_estructurado": 2.0,
+        "atencion_al_detalle": 3.0
+      }
+    },
+    {
+      "question_id": "P07",
+      "question": "Fuera de tus obligaciones, ¿sobre qué temas te gusta aprender por tu cuenta? Contame algo nuevo que hayas aprendido recientemente solo por curiosidad.",
+      "user_answer": "ultimamente estuve leyendo mucho sobre hardware y transistores",
+      "scores": {
+        "aprendizaje_continuo": 7.0,
+        "conciencia_de_tendencias_tecnologicas": 8.0
+      }
+    },
+    {
+      "question_id": "P08",
+      "question": "Si tenés un tiempo limitado para un proyecto, ¿dónde ponés más energía: A) en planificar todo perfectamente antes de empezar, o B) en empezar a construir rápido para tener algo tangible, aunque después tengas que corregir?",
+      "user_answer": "B",
+      "scores": {
+        "ejecucion_practica": 8.0,
+        "metodico_estructurado": 2.0,
+        "adaptabilidad": 7.0,
+        "orientacion_al_valor_e_impacto": 5.0
+      }
+    },
+    {
+      "question_id": "P09",
+      "question": "¿Qué tan cómodo te sentís con la idea de que en este mundo tech el aprendizaje es continuo y vas a tener que dedicar tiempo extra constantemente a estudiar o certificarte?",
+      "user_answer": "m esiento comodo, es algo que siempre quise",
+      "scores": {
+        "aprendizaje_continuo": 8.0,
+        "adaptabilidad": 7.0
+      }
+    },
+    {
+      "question_id": "P10",
+      "question": "Si pudieras elegir, ¿preferirías un trabajo que es muy A) estable y predecible, o B) uno donde tenés que aprender tecnologías completamente nuevas, a veces con plazos ajustados?",
+      "user_answer": "b",
+      "scores": {
+        "adaptabilidad": 8.0,
+        "aprendizaje_continuo": 9.0,
+        "compostura_bajo_presion": 6.0
+      }
+    },
+    {
+      "question_id": "P11",
+      "question": "Si te toca explicar algo que te apasiona a un amigo, ¿cómo te asegurás de que te entienda, especialmente si no sabe nada del tema?",
+      "user_answer": "y trato de explicarle con paciencia, a veces me trabo un poco pero me apoyo en internet",
+      "scores": {
+        "habilidad_comunicacion": 7.0,
+        "empatia_servicio": 6.0
+      }
+    },
+    {
+      "question_id": "P12",
+      "question": "En proyectos grupales, ¿te sentís más cómodo A) organizando y repartiendo tareas, o B) concentrándote solo en tu parte técnica para que quede impecable?",
+      "user_answer": "b",
+      "scores": {
+        "trabajo_en_equipo": 2.0,
+        "liderazgo_gestion": 2.0,
+        "atencion_al_detalle": 8.0
+      }
+    },
+    {
+      "question_id": "P13",
+      "question": "Imaginate que tu mamá viene muy frustrada con un problema en su computadora. ¿Cuál es tu reacción inicial? A) ¿Te enfocás en la solución técnica o B) en calmarla y guiarla con paciencia?",
+      "user_answer": "A",
+      "scores": {
+        "empatia_servicio": 3.0,
+        "compostura_bajo_presion": 4.0,
+        "resolucion_problemas": 7.0,
+        "habilidad_comunicacion": 5.0
+      }
+    },
+    {
+      "question_id": "P14",
+      "question": "Imagina que arrancan a crear una aplicación desde cero con amigos. Te presento algunas de las tareas clave. ¿Cuál de estas te entusiasmaría más y por qué?\n\nA) Diseñar cómo se va a ver y que sea súper fácil de usar.\nB) Construir la 'mente' de la app para que funcione rápido y seguro.\nC) Crear las defensas para protegerla de ataques.\nD) Analizar los datos de los usuarios para mejorarla.",
+      "user_answer": "B",
+      "scores": {
+        "creatividad_visual": 2.0,
+        "orientacion_al_usuario_ux": 3.0,
+        "pensamiento_sistemico": 4.0,
+        "capacidad_de_abstraccion": 5.0,
+        "pensamiento_preventivo_y_de_riesgos": 3.0,
+        "habilidad_numerica_y_estadistica": 2.0,
+        "pensamiento_analitico": 4.0
+      }
+    },
+    {
+      "question_id": "P15",
+      "question": "Cuando no te sale algo a la primera, ¿dejás de intentar o te ponés metódico para encontrar ese pequeño error que otros pasan por alto? Contame un ejemplo.",
+      "user_answer": "si, creo que buscar los detalles son importantes",
+      "scores": {
+        "atencion_al_detalle": 7.0,
+        "compostura_bajo_presion": 3.0,
+        "metodico_estructurado": 6.0,
+        "resolucion_problemas": 7.0
+      }
+    },
+    {
+      "question_id": "P16",
+      "question": "Estás desarrollando un proyecto y, a mitad de camino, descubrís una nueva tecnología que podría hacerlo diez veces mejor, pero implicaría cambiar gran parte del plan. ¿Qué te genera esa situación? ¿Cómo procederías?",
+      "user_answer": "creo que cambiaría",
+      "scores": {
+        "adaptabilidad": 6.0,
+        "aprendizaje_continuo": 5.0,
+        "resolucion_problemas": 7.0,
+        "vision_de_negocio": 4.0,
+        "orientacion_al_valor_e_impacto": 5.0
+      }
+    },
+    {
+      "question_id": "P17",
+      "question": "Si el dinero no importase y tuvieras que resolver un problema cotidiano en Paraguay con tecnología, ¿qué solución propondrías?",
+      "user_answer": "eliminar los baches",
+      "scores": {
+        "resolucion_problemas": 7.0,
+        "creatividad_tecnica": 8.0,
+        "vision_de_negocio": 5.0,
+        "orientacion_al_valor_e_impacto": 6.0,
+        "empatia_servicio": 7.0
+      }
+    },
+    {
+      "question_id": "P18",
+      "question": "Imaginate en el futuro, ya trabajando en tecnología. ¿Qué te haría sentir más orgulloso? A) ¿Ser el experto técnico al que todos consultan, B) liderar un equipo que lanzó un producto exitoso, o C) ver que tu trabajo ayuda directamente a la gente?",
+      "user_answer": "c",
+      "scores": {
+        "resolucion_problemas": 6.0,
+        "creatividad_tecnica": 5.0,
+        "liderazgo_gestion": 3.0,
+        "vision_de_negocio": 4.0,
+        "empatia_servicio": 8.0,
+        "orientacion_al_valor_e_impacto": 7.0
+      }
+    },
+    {
+      "question_id": "P19",
+      "question": "Si pudieras tener un 'superpoder' en tu futuro trabajo, ¿cuál elegirías y por qué? A) El poder de resolver cualquier problema complejo, B) el de conectar y entender a cualquier cliente, C) o el de anticipar los riesgos futuros.",
+      "user_answer": "c",
+      "scores": {
+        "resolucion_problemas": 1.0,
+        "empatia_servicio": 1.0,
+        "orientacion_al_usuario_ux": 1.0,
+        "pensamiento_preventivo_y_de_riesgos": 7.0
+      }
+    },
+    {
+      "question_id": "P20",
+      "question": "¿Cuál es tu meta profesional en 5 años? A) ¿Te ves liderando un equipo, B) siendo el experto técnico más profundo en un área, o C) emprendiendo y creando tu propia startup?",
+      "user_answer": "c",
+      "scores": {
+        "liderazgo_gestion": 3.0,
+        "vision_de_negocio": 7.0,
+        "aprendizaje_continuo": 3.0,
+        "creatividad_tecnica": 8.0
+      }
+    }
+  ],
+  "puntuaciones": [
+    {
+      "question_id": "P01",
+      "scores": {
+        "pensamiento_sistemico": 8.0,
+        "aprendizaje_continuo": 3.0,
+        "ejecucion_practica": 2.0
+      }
+    },
+    {
+      "question_id": "P02",
+      "scores": {
+        "creatividad_visual": 3.0,
+        "orientacion_al_usuario_ux": 2.0,
+        "creatividad_tecnica": 7.0,
+        "pensamiento_sistemico": 8.0
+      }
+    },
+    {
+      "question_id": "P03",
+      "scores": {
+        "creatividad_visual": 2.0,
+        "pensamiento_sistemico": 8.0,
+        "pensamiento_preventivo_y_de_riesgos": 3.0,
+        "vision_de_negocio": 1.0,
+        "capacidad_de_abstraccion": 4.0
+      }
+    },
+    {
+      "question_id": "P04",
+      "scores": {
+        "creatividad_tecnica": 8.0,
+        "pensamiento_sistemico": 5.0,
+        "resolucion_problemas": 6.0,
+        "pensamiento_preventivo_y_de_riesgos": 4.0,
+        "capacidad_de_abstraccion": 7.0
+      }
+    },
+    {
+      "question_id": "P05",
+      "scores": {
+        "habilidad_comunicacion": 8.0,
+        "creatividad_visual": 1.0,
+        "pensamiento_analitico": 9.0,
+        "habilidad_numerica_y_estadistica": 8.0
+      }
+    },
+    {
+      "question_id": "P06",
+      "scores": {
+        "metodico_estructurado": 2.0,
+        "atencion_al_detalle": 3.0
+      }
+    },
+    {
+      "question_id": "P07",
+      "scores": {
+        "aprendizaje_continuo": 7.0,
+        "conciencia_de_tendencias_tecnologicas": 8.0
+      }
+    },
+    {
+      "question_id": "P08",
+      "scores": {
+        "ejecucion_practica": 8.0,
+        "metodico_estructurado": 2.0,
+        "adaptabilidad": 7.0,
+        "orientacion_al_valor_e_impacto": 5.0
+      }
+    },
+    {
+      "question_id": "P09",
+      "scores": {
+        "aprendizaje_continuo": 8.0,
+        "adaptabilidad": 7.0
+      }
+    },
+    {
+      "question_id": "P10",
+      "scores": {
+        "adaptabilidad": 8.0,
+        "aprendizaje_continuo": 9.0,
+        "compostura_bajo_presion": 6.0
+      }
+    },
+    {
+      "question_id": "P11",
+      "scores": {
+        "habilidad_comunicacion": 7.0,
+        "empatia_servicio": 6.0
+      }
+    },
+    {
+      "question_id": "P12",
+      "scores": {
+        "trabajo_en_equipo": 2.0,
+        "liderazgo_gestion": 2.0,
+        "atencion_al_detalle": 8.0
+      }
+    },
+    {
+      "question_id": "P13",
+      "scores": {
+        "empatia_servicio": 3.0,
+        "compostura_bajo_presion": 4.0,
+        "resolucion_problemas": 7.0,
+        "habilidad_comunicacion": 5.0
+      }
+    },
+    {
+      "question_id": "P14",
+      "scores": {
+        "creatividad_visual": 2.0,
+        "orientacion_al_usuario_ux": 3.0,
+        "pensamiento_sistemico": 4.0,
+        "capacidad_de_abstraccion": 5.0,
+        "pensamiento_preventivo_y_de_riesgos": 3.0,
+        "habilidad_numerica_y_estadistica": 2.0,
+        "pensamiento_analitico": 4.0
+      }
+    },
+    {
+      "question_id": "P15",
+      "scores": {
+        "atencion_al_detalle": 7.0,
+        "compostura_bajo_presion": 3.0,
+        "metodico_estructurado": 6.0,
+        "resolucion_problemas": 7.0
+      }
+    },
+    {
+      "question_id": "P16",
+      "scores": {
+        "adaptabilidad": 6.0,
+        "aprendizaje_continuo": 5.0,
+        "resolucion_problemas": 7.0,
+        "vision_de_negocio": 4.0,
+        "orientacion_al_valor_e_impacto": 5.0
+      }
+    },
+    {
+      "question_id": "P17",
+      "scores": {
+        "resolucion_problemas": 7.0,
+        "creatividad_tecnica": 8.0,
+        "vision_de_negocio": 5.0,
+        "orientacion_al_valor_e_impacto": 6.0,
+        "empatia_servicio": 7.0
+      }
+    },
+    {
+      "question_id": "P18",
+      "scores": {
+        "resolucion_problemas": 6.0,
+        "creatividad_tecnica": 5.0,
+        "liderazgo_gestion": 3.0,
+        "vision_de_negocio": 4.0,
+        "empatia_servicio": 8.0,
+        "orientacion_al_valor_e_impacto": 7.0
+      }
+    },
+    {
+      "question_id": "P19",
+      "scores": {
+        "resolucion_problemas": 1.0,
+        "empatia_servicio": 1.0,
+        "orientacion_al_usuario_ux": 1.0,
+        "pensamiento_preventivo_y_de_riesgos": 7.0
+      }
+    },
+    {
+      "question_id": "P20",
+      "scores": {
+        "liderazgo_gestion": 3.0,
+        "vision_de_negocio": 7.0,
+        "aprendizaje_continuo": 3.0,
+        "creatividad_tecnica": 8.0
+      }
+    }
+  ]
+}
